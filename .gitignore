@@ -1,32 +1,26 @@
 node_modules
 .vercel
-
-./src/generated/prisma
+.next
 dist
 
-# build caches (regenerated)
-tsconfig.tsbuildinfo
-package-lock.json
+# généré (prisma generate)
+src/generated/prisma
 
-# test outputs
+# caches de build
+tsconfig.tsbuildinfo
+
+# sorties de tests
 coverage
 test-results
 playwright-report
+tests/__screenshots__
 
-.DS_Store
+# environnement et secrets
 .env
-.env.local
-.env.preview.local
-.env.production.local
-.env.*.local
-!.env.local.example
-!.env.preview.local.example
-!.env.production.local.example
-.next
 .env*.local
 ACCES-SERVICES.md
 
-src/generated/prisma
-
-# références visuelles locales (régénérables)
-tests/__screenshots__
+# outils
+.DS_Store
+graphify-out
+package-lock.json

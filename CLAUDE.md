@@ -1,3 +1,14 @@
+# ANØV
+
+Next.js 15 + Prisma + Keystatic + Stripe, pnpm. Voir `README.md` (commandes) et `docs/` (environnements, technique).
+
+## Conventions
+- Imports via l'alias `@/` ; composants par domaine (`src/components/<domaine>`), logique métier dans `src/lib`, routes dans `src/app`.
+- `"use client"` seulement si nécessaire. Chaque route `/api/admin/*` vérifie `getAdminFromCookies()`.
+- Aucune validation de schéma partagée : réutiliser `lib/utils/validate`, `lib/codes`, `lib/cron`, `lib/utils/{date,format}`.
+- Ne pas modifier `prisma/schema.prisma`/migrations ni le format de `content/` sans accord.
+- Vérifier avant commit : `pnpm typecheck && pnpm lint && pnpm test:unit && pnpm build`. Les captures visuelles (`pnpm test:visual`) servent aux changements d'UI ; relancer `pnpm build` avant, et vérifier qu'aucun `next start` ancien ne tourne.
+
 ## graphify
 
 This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.

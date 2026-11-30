@@ -1,42 +1,32 @@
 # Environnements
 
-Trois environnements sont utilisés pour le développement et la production de l'application :
+| | Dev | Staging | Production |
+|---|---|---|---|
+| Code | toute branche sauf `main`/`staging` | branche `staging` | branche `main` |
+| Lancement | `pnpm dev` | déploiement Vercel | déploiement Vercel |
+| URL | `http://localhost:3000` | `https://anov-staging.nldx.sh` | — |
+| Base | PostgreSQL (Docker) | Neon | Neon |
+| Stripe | sandbox + `stripe listen` | sandbox | production |
+| Emails | Mailcatcher (`localhost:1080`) | SMTP | SMTP |
+| Keystatic | local, branche courante | GitHub App | GitHub App |
+| `NEXT_PUBLIC_APP_ENV` | `development` | `staging` | — |
 
-## Dev (développement local)
-- Code source sur la machine locale.
-- Executé avec `pnpm run dev`.
-- Accessible à l'adresse `http://localhost:3000` sur la machine locale.
-- Keystatic se mettra à jour sur la branche courante.
-- Base de données PostgreSQL locale (container Docker).
-- Stripe en mode sandbox, capturé avec un hook local.
-- Mails capturés par Mailcatcher (container Docker).
-- NEXT_PUBLIC_APP_ENV=development
-- Toutes les branches autres que `main` et `staging`.
+Seules `main` et `staging` sont construites par Vercel (`vercel.json`). Les variables se modifient uniquement dans l'interface Vercel.
 
-Les commandes pour le développement explicitées dans le [README](../README.md).
-
-## Staging (pré-production)
-- Code source sur la branche `staging`.
-- Executé sur un serveur de pré-production, avec `pnpm run build`.
-- Accessible à l'adresse `https://anov-staging.nldx.sh`.
-- Avec les variables d'environnement définies dans vercel.
-<!-- - Keystatic se mettra à jour sur la branche `staging`. -->
-<!-- - Base de données PostgreSQL sur le serveur de pré-production, copiée depuis la base de production.
-- Stripe en mode sandbox, capturé avec un hook sur le serveur de pré-production.
-- Mails capturés par Mailpit, service hébergé sur un serveur perso. -->
-- NEXT_PUBLIC_APP_ENV=staging
-
-Récupérer les variables d'environnement du staging :
 ```bash
-# Pull environment variables from "staging":
-vercel pull --environment=preview
-# Fichier disponible dans .vercel/.env.preview.local
-```
-
-Ajouter les variables d'environnement sur le serveur de staging (Vercel) :
-```bash
-# Add environment variables to "staging":
+vercel pull --environment=preview   # récupère les variables dans .vercel/.env.preview.local
 vercel env add MY_KEY staging
 ```
 
-Le seul moyen de modifier des variables d'environnement est de le faire via l'interface Vercel.
+## Variables d'environnement
+
+| Groupe | Variables |
+|---|---|
+| Général | `NEXT_PUBLIC_APP_ENV`, `NEXT_PUBLIC_BASE_URL`, `RESTAURANT_ADDRESS`, `RESTAURANT_PHONE` |
+| Auth admin | `NEXTAUTH_SECRET` (signature du JWT), `ADMIN_LOGIN`, `ADMIN_PASSWD` |
+| Crons | `CRON_SECRET` (en-tête `x-cron-secret`) |
+| Base | `DATABASE_URL`, `DB_PASSWORD` (Docker local), `DATABASE_URL_TEST` (tests d'intégration) |
+| Keystatic | `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET`, `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` |
+| Emails | `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM`, `CONTACT_EMAIL` |
+| SMS (Twilio) | `TWILO_SID`, `TWILO_AUTH`, `TWILO_PHONE_NUMBER` (orthographe du code) |
+| Stripe | `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` |

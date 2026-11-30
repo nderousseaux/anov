@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import type Stripe from "stripe";
 import { stripe } from "@/lib/stripe";
 import { prisma } from "@/lib/prisma";
 import type { Reservation } from "@/generated/prisma";
@@ -34,7 +35,7 @@ export async function POST(req: NextRequest) {
   try {
     const rawBody = await req.text();
     event = stripe.webhooks.constructEvent(rawBody, signature, webhookSecret);
-  } catch (err) {
+  } catch {
     // Log error (for monitoring in production)
     return NextResponse.json(
       { error: "Webhook signature invalide" },
@@ -130,12 +131,12 @@ async function handleGiftCardPayment(giftCardId: string, sessionId: string) {
       } else {
         // No email to send for gift card
       }
-    } catch (emailError) {
+    } catch {
       // Log email error (for monitoring)
     }
 
     // Gift card activated (for monitoring)
-  } catch (error) {
+  } catch {
     // Log error (for monitoring)
   }
 }
@@ -189,12 +190,12 @@ async function handleGourmetOfferPayment(
       } else {
         // No email to send for gourmet offer
       }
-    } catch (emailError) {
+    } catch {
       // Log email error (for monitoring)
     }
 
     // Gourmet offer activated (for monitoring)
-  } catch (error) {
+  } catch {
     // Log error (for monitoring)
   }
 }
@@ -202,7 +203,10 @@ async function handleGourmetOfferPayment(
 /**
  * Gère le paiement d'une réservation
  */
-async function handleReservationPayment(session: any, meta: any) {
+async function handleReservationPayment(
+  session: Stripe.Checkout.Session,
+  meta: Stripe.Metadata,
+) {
   try {
     // Supporte les deux formats de metadata
     const reservationId = meta.reservationId || meta.id;
@@ -352,7 +356,9 @@ async function confirmPaidReservation(
  * Remboursement intégral du paiement d'une session (idempotent côté Stripe).
  * Retourne false si rien n'a pu être remboursé (pas de payment_intent).
  */
-async function refundSession(session: any): Promise<boolean> {
+async function refundSession(
+  session: Stripe.Checkout.Session,
+): Promise<boolean> {
   const paymentIntent =
     typeof session.payment_intent === "string"
       ? session.payment_intent

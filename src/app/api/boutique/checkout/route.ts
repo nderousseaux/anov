@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { stripe } from "@/lib/stripe";
 import { prisma } from "@/lib/prisma";
+import type { Prisma } from "@/generated/prisma";
 
 /**
  * Convertit une URL relative en URL absolue
@@ -101,7 +102,7 @@ export async function POST(req: NextRequest) {
       customerName: string;
       customerEmail: string;
       customerPhone: string;
-      customerAddress?: { create: any };
+      customerAddress?: Prisma.ProductOrderCreateInput["customerAddress"];
       status: "PENDING_PAYMENT";
       transactionExpireAt?: Date;
     } = {

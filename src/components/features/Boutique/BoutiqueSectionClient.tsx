@@ -153,6 +153,7 @@ export function BoutiqueSectionClient({
               </a>
             </Button>
             <Button asChild variant="outline">
+              {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- navigation complète voulue */}
               <a href="/" className="flex items-center justify-center gap-2">
                 <Home className="w-4 h-4" />
                 Retour à l&apos;accueil

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getAdminFromCookies } from "@/lib/auth";
+import type { Prisma } from "@/generated/prisma";
 
 export async function GET(req: NextRequest) {
   const admin = await getAdminFromCookies();
@@ -13,11 +14,11 @@ export async function GET(req: NextRequest) {
   const page = Math.max(1, parseInt(searchParams.get("page") ?? "1", 10));
   const perPage = 25;
 
-  const where: any = {};
+  const where: Prisma.ProductOrderWhereInput = {};
 
   // Filter by status
   if (status) {
-    where.status = status;
+    where.status = status as Prisma.ProductOrderWhereInput["status"];
   }
 
   // Search filter (code, email, name)
@@ -61,7 +62,7 @@ export async function GET(req: NextRequest) {
       if (!order.transactionExpireAt) return true;
       return new Date(order.transactionExpireAt) > now;
     })
-    .map((order: any) => ({
+    .map((order) => ({
       id: order.id,
       code: order.code,
       productTitle: order.productName,

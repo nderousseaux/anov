@@ -136,7 +136,7 @@ export async function POST(req: NextRequest) {
           : "",
       });
       // Email sent (for monitoring)
-    } catch (error) {
+    } catch {
       // Log email error (for monitoring)
     }
   }
@@ -159,19 +159,6 @@ function generateAdminGiftCardCode(): string {
     () => chars[Math.floor(Math.random() * chars.length)],
   ).join("");
   return `ANOV-M-${part1}-${part2}`;
-}
-
-/**
- * Génère un code unique pour le chèque cadeau
- * Format : ANOV-G-XXXX-XXXX (gift/client Stripe)
- */
-function generateGiftCardCode(): string {
-  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // Sans O, 0, I, 1 pour éviter la confusion
-  const part1 = Array.from(
-    { length: 4 },
-    () => chars[Math.floor(Math.random() * chars.length)],
-  ).join("");
-  return `ANOV-G-${part1}`;
 }
 
 export async function PATCH(req: NextRequest) {

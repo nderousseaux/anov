@@ -42,29 +42,6 @@ export async function GET(req: NextRequest) {
     },
   ];
 
-  // Compter les réservations (CONFIRMED + PENDING_PAYMENT non expirés) pour les disponibilités
-  const reservationCountWhere = {
-    ...where,
-    AND: [
-      {
-        OR: [
-          { status: "CONFIRMED" },
-          {
-            AND: [
-              { status: "PENDING_PAYMENT" },
-              {
-                OR: [
-                  { transactionExpireAt: { gt: now } },
-                  { transactionExpireAt: null },
-                ],
-              },
-            ],
-          },
-        ],
-      },
-    ],
-  };
-
   // Compter SEULEMENT les réservations non expirées (CONFIRMED + PENDING_PAYMENT non expirés)
   // Pour les réservations affichées, on compte celles qui ne sont pas expirées
   const total = await prisma.reservation.count({

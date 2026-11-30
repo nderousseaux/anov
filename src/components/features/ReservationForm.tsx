@@ -78,7 +78,6 @@ export function ReservationForm({
     return new Date(now.getFullYear(), now.getMonth(), 1);
   });
   const [unavailableDates, setUnavailableDates] = useState<Date[]>([]);
-  const [isClient, setIsClient] = useState(false);
   const [redirecting, setRedirecting] = useState(false);
   // Events
   const [events, setEvents] = useState<
@@ -87,10 +86,6 @@ export function ReservationForm({
   const [loadingEvents, setLoadingEvents] = useState(false);
 
   const isLargeGroup = formData.guests === LARGE_GROUP;
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
 
   // Charger les données du formulaire depuis sessionStorage si disponibles
   // (quand l'utilisateur revient de Stripe après paiement)

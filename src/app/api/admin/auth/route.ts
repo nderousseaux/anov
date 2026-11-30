@@ -44,7 +44,7 @@ export async function POST(req: NextRequest) {
       { error: "Identifiants invalides" },
       { status: 401 },
     );
-  } catch (err) {
+  } catch {
     return NextResponse.json({ error: "Erreur serveur" }, { status: 500 });
   }
 }

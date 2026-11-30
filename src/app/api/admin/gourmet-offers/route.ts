@@ -134,7 +134,7 @@ export async function POST(req: NextRequest) {
           : "",
       });
       // Email sent (for monitoring)
-    } catch (error) {
+    } catch {
       // Log email error (for monitoring)
     }
   }

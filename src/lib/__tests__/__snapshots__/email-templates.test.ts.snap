@@ -1,0 +1,557 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`gabarits d'emails (snapshots) > cancellation 1`] = `
+{
+  "attachments": undefined,
+  "from": "l'Anøv <noreply@anov.fr>",
+  "html": "
+      <div style="font-family:Georgia,serif;max-width:600px;margin:auto;color:#1a1a1a;">
+        <h1 style="font-size:28px;color:#e3cb6b;margin-bottom:8px;">l'Anøv</h1>
+        <h2 style="font-size:20px;font-weight:normal;">Réservation annulée</h2>
+        <p>Bonjour Jean <Dupont>,</p>
+        <p>Votre réservation du <strong>mardi 3 novembre à 19:30</strong> a bien été annulée.</p>
+        <p>Pour toute information, appelez-nous au <a href="tel:+33 1 45 67 89 00" style="color:#e3cb6b;">+33 1 45 67 89 00</a>.</p>
+        <hr style="border:none;border-top:1px solid #eee;margin:24px 0;"/>
+        <p style="color:#888;font-size:13px;">l'Anøv — · Besançon</p>
+      </div>
+    ",
+  "subject": "Annulation de votre réservation — l'Anøv",
+  "to": "client@example.com",
+}
+`;
+
+exports[`gabarits d'emails (snapshots) > chèque cadeau (rappel) 1`] = `
+{
+  "attachments": undefined,
+  "from": "l'Anøv <noreply@anov.fr>",
+  "html": "
+      <div style="font-family:Georgia,serif;max-width:600px;margin:auto;color:#1a1a1a;">
+        <h1 style="font-size:28px;color:#e3cb6b;margin-bottom:8px;">l'Anøv</h1>
+        <h2 style="font-size:20px;font-weight:normal;">Rappel d'expiration</h2>
+        <p>Bonjour,</p>
+        <p>Ce chèque cadeau arrive à expiration sous peu :</p>
+        <div style="background:#f8f4e8;padding:24px;border-radius:8px;margin:24px 0;text-align:center;">
+          <p style="font-size:14px;color:#888;margin:0 0 8px 0;">Montant du chèque cadeau</p>
+          <p style="font-size:36px;color:#e3cb6b;font-weight:bold;margin:0 0 16px 0;">50€</p>
+          <p style="font-size:14px;color:#888;margin:0 0 8px 0;">Code du chèque cadeau</p>
+          <p style="font-size:24px;color:#1a1a1a;font-weight:bold;letter-spacing:2px;margin:0;font-family:monospace;">ANOV-G-AAAA</p>
+        </div>
+        <p><strong>Date d'expiration :</strong> 15 janvier 2030</p>
+        <p style="margin-top:16px;">
+          Ce chèque cadeau sera <strong>expiré</strong> après cette date et ne pourra plus être utilisé.
+        </p>
+        <p style="margin-top:16px;">
+          Vous pouvez l'utiliser avant cette date pour toute consommation chez l'Anøv.
+        </p>
+        <hr style="border:none;border-top:1px solid #eee;margin:24px 0;"/>
+        <p style="color:#888;font-size:13px;">l'Anøv — · Besançon</p>
+      </div>
+    ",
+  "subject": "Rappel — Votre chèque cadeau expire bientôt l'Anøv",
+  "to": "client@example.com",
+}
+`;
+
+exports[`gabarits d'emails (snapshots) > chèque cadeau 1`] = `
+{
+  "attachments": undefined,
+  "from": "l'Anøv <noreply@anov.fr>",
+  "html": "
+      <div style="font-family:Georgia,serif;max-width:600px;margin:auto;color:#1a1a1a;">
+        <h1 style="font-size:28px;color:#e3cb6b;margin-bottom:8px;">l'Anøv</h1>
+        <h2 style="font-size:20px;font-weight:normal;">Vous avez reçu un chèque cadeau !</h2>
+        
+          <div style="padding:16px;background:#f5f5f5;border-left:4px solid #e3cb6b;margin:16px 0;">
+            <p style="margin:0;white-space:pre-wrap;font-style:italic;">Joyeux anniversaire</p>
+          </div>
+        
+        <p>Félicitations ! Vous avez reçu un chèque cadeau pour une expérience gastronomique chez l'Anøv.</p>
+        <div style="background:#f8f4e8;padding:24px;border-radius:8px;margin:24px 0;text-align:center;">
+          <p style="font-size:14px;color:#888;margin:0 0 8px 0;">Montant du chèque cadeau</p>
+          <p style="font-size:36px;color:#e3cb6b;font-weight:bold;margin:0 0 16px 0;">50€</p>
+          <p style="font-size:14px;color:#888;margin:0 0 8px 0;">Code du chèque cadeau</p>
+          <p style="font-size:24px;color:#1a1a1a;font-weight:bold;letter-spacing:2px;margin:0;font-family:monospace;">ANOV-G-AAAA</p>
+        </div>
+        <p><strong>Comment utiliser votre chèque cadeau :</strong></p>
+        <ol style="line-height:1.8;">
+          <li>Réservez votre table sur notre site ou par téléphone</li>
+          <li>Présentez ce code lors de votre visite</li>
+          <li>Profitez de votre expérience gastronomique !</li>
+        </ol>
+        <p style="color:#888;font-size:13px;margin-top:24px;">
+          Valable jusqu'au 15 janvier 2030<br/>
+          Ce chèque cadeau est valable pour toute consommation chez l'Anøv.
+        </p>
+        <hr style="border:none;border-top:1px solid #eee;margin:24px 0;"/>
+        <p style="color:#888;font-size:13px;">l'Anøv — · Besançon</p>
+      </div>
+    ",
+  "subject": "Vous avez reçu un chèque cadeau l'Anøv",
+  "to": "client@example.com",
+}
+`;
+
+exports[`gabarits d'emails (snapshots) > chèque cadeau sans message 1`] = `
+{
+  "attachments": undefined,
+  "from": "l'Anøv <noreply@anov.fr>",
+  "html": "
+      <div style="font-family:Georgia,serif;max-width:600px;margin:auto;color:#1a1a1a;">
+        <h1 style="font-size:28px;color:#e3cb6b;margin-bottom:8px;">l'Anøv</h1>
+        <h2 style="font-size:20px;font-weight:normal;">Vous avez reçu un chèque cadeau !</h2>
+        
+        <p>Félicitations ! Vous avez reçu un chèque cadeau pour une expérience gastronomique chez l'Anøv.</p>
+        <div style="background:#f8f4e8;padding:24px;border-radius:8px;margin:24px 0;text-align:center;">
+          <p style="font-size:14px;color:#888;margin:0 0 8px 0;">Montant du chèque cadeau</p>
+          <p style="font-size:36px;color:#e3cb6b;font-weight:bold;margin:0 0 16px 0;">50€</p>
+          <p style="font-size:14px;color:#888;margin:0 0 8px 0;">Code du chèque cadeau</p>
+          <p style="font-size:24px;color:#1a1a1a;font-weight:bold;letter-spacing:2px;margin:0;font-family:monospace;">ANOV-G-AAAA</p>
+        </div>
+        <p><strong>Comment utiliser votre chèque cadeau :</strong></p>
+        <ol style="line-height:1.8;">
+          <li>Réservez votre table sur notre site ou par téléphone</li>
+          <li>Présentez ce code lors de votre visite</li>
+          <li>Profitez de votre expérience gastronomique !</li>
+        </ol>
+        <p style="color:#888;font-size:13px;margin-top:24px;">
+          Valable jusqu'au 15 janvier 2030<br/>
+          Ce chèque cadeau est valable pour toute consommation chez l'Anøv.
+        </p>
+        <hr style="border:none;border-top:1px solid #eee;margin:24px 0;"/>
+        <p style="color:#888;font-size:13px;">l'Anøv — · Besançon</p>
+      </div>
+    ",
+  "subject": "Vous avez reçu un chèque cadeau l'Anøv",
+  "to": "client@example.com",
+}
+`;
+
+exports[`gabarits d'emails (snapshots) > commande annulée non remboursée 1`] = `
+{
+  "attachments": undefined,
+  "from": "l'Anøv <noreply@anov.fr>",
+  "html": "
+      <div style="font-family:Georgia,serif;max-width:600px;margin:auto;color:#1a1a1a;">
+        <h1 style="font-size:28px;color:#e3cb6b;margin-bottom:8px;">l'Anøv</h1>
+        <h2 style="font-size:20px;font-weight:normal;">Commande annulée</h2>
+        <p>Bonjour Jean <Dupont>,</p>
+        <p>Votre commande a été annulée.</p>
+        <table style="border-collapse:collapse;width:100%;margin:16px 0;">
+          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Référence</td><td style="padding:8px;border-bottom:1px solid #eee;">ANOV-C-1</td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Article</td><td style="padding:8px;border-bottom:1px solid #eee;">Thé & Infusions</td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Quantité</td><td style="padding:8px;border-bottom:1px solid #eee;">2</td></tr>
+          <tr><td style="padding:8px;font-weight:bold;">Montant</td><td style="padding:8px;">24.5€</td></tr>
+        </table>
+        <p style="margin-top:16px;">Pour toute information concernant votre commande, appelez-nous au <a href="tel:+33 1 45 67 89 00" style="color:#e3cb6b;">+33 1 45 67 89 00</a>.</p>
+        <hr style="border:none;border-top:1px solid #eee;margin:24px 0;"/>
+        <p style="color:#888;font-size:13px;">l'Anøv — · Besançon</p>
+      </div>
+    ",
+  "subject": "Commande annulée — l'Anøv",
+  "to": "client@example.com",
+}
+`;
+
+exports[`gabarits d'emails (snapshots) > commande annulée remboursée 1`] = `
+{
+  "attachments": undefined,
+  "from": "l'Anøv <noreply@anov.fr>",
+  "html": "
+      <div style="font-family:Georgia,serif;max-width:600px;margin:auto;color:#1a1a1a;">
+        <h1 style="font-size:28px;color:#e3cb6b;margin-bottom:8px;">l'Anøv</h1>
+        <h2 style="font-size:20px;font-weight:normal;">Commande annulée et remboursée</h2>
+        <p>Bonjour Jean <Dupont>,</p>
+        <p>Votre commande a été annulée et remboursée. Le montant de <strong>24.5€</strong> vous sera recrédité sous quelques jours ouvrés.</p>
+        <table style="border-collapse:collapse;width:100%;margin:16px 0;">
+          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Référence</td><td style="padding:8px;border-bottom:1px solid #eee;">ANOV-C-1</td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Article</td><td style="padding:8px;border-bottom:1px solid #eee;">Thé & Infusions</td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Quantité</td><td style="padding:8px;border-bottom:1px solid #eee;">2</td></tr>
+          <tr><td style="padding:8px;font-weight:bold;">Montant</td><td style="padding:8px;">24.5€</td></tr>
+        </table>
+        <p style="margin-top:16px;">Pour toute information concernant votre commande, appelez-nous au <a href="tel:+33 1 45 67 89 00" style="color:#e3cb6b;">+33 1 45 67 89 00</a>.</p>
+        <hr style="border:none;border-top:1px solid #eee;margin:24px 0;"/>
+        <p style="color:#888;font-size:13px;">l'Anøv — · Besançon</p>
+      </div>
+    ",
+  "subject": "Commande annulée et remboursée — l'Anøv",
+  "to": "client@example.com",
+}
+`;
+
+exports[`gabarits d'emails (snapshots) > commande confirmée (livraison) 1`] = `
+{
+  "attachments": undefined,
+  "from": "l'Anøv <noreply@anov.fr>",
+  "html": "
+      <div style="font-family:Georgia,serif;max-width:600px;margin:auto;color:#1a1a1a;">
+        <h1 style="font-size:28px;color:#e3cb6b;margin-bottom:8px;">l'Anøv</h1>
+        <h2 style="font-size:20px;font-weight:normal;">Votre commande est confirmée</h2>
+        <p>Bonjour Jean <Dupont>,</p>
+        <p>Nous avons bien enregistré votre commande :</p>
+        <table style="border-collapse:collapse;width:100%;margin:16px 0;">
+          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Référence</td><td style="padding:8px;border-bottom:1px solid #eee;">ANOV-C-1</td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Article</td><td style="padding:8px;border-bottom:1px solid #eee;">Thé & Infusions</td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Quantité</td><td style="padding:8px;border-bottom:1px solid #eee;">2</td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Montant</td><td style="padding:8px;border-bottom:1px solid #eee;">24.5€</td></tr>
+          <tr><td style="padding:8px;font-weight:bold;">Méthode</td><td style="padding:8px;">Livraison à domicile</td></tr>
+        </table>
+        <div style="background:#f8f4e8;padding:16px;border-radius:8px;margin:16px 0;">
+          <p style="margin:0;font-size:15px;">Votre commande vous sera livrée à l&apos;adresse indiquée.</p>
+        </div>
+        <p style="margin-top:16px;">Pour toute information concernant votre commande, appelez-nous au <a href="tel:+33 1 45 67 89 00" style="color:#e3cb6b;">+33 1 45 67 89 00</a>.</p>
+        <hr style="border:none;border-top:1px solid #eee;margin:24px 0;"/>
+        <p style="color:#888;font-size:13px;">l'Anøv — · Besançon</p>
+      </div>
+    ",
+  "subject": "Confirmation de votre commande — l'Anøv",
+  "to": "client@example.com",
+}
+`;
+
+exports[`gabarits d'emails (snapshots) > commande confirmée (retrait) 1`] = `
+{
+  "attachments": undefined,
+  "from": "l'Anøv <noreply@anov.fr>",
+  "html": "
+      <div style="font-family:Georgia,serif;max-width:600px;margin:auto;color:#1a1a1a;">
+        <h1 style="font-size:28px;color:#e3cb6b;margin-bottom:8px;">l'Anøv</h1>
+        <h2 style="font-size:20px;font-weight:normal;">Votre commande est confirmée</h2>
+        <p>Bonjour Jean <Dupont>,</p>
+        <p>Nous avons bien enregistré votre commande :</p>
+        <table style="border-collapse:collapse;width:100%;margin:16px 0;">
+          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Référence</td><td style="padding:8px;border-bottom:1px solid #eee;">ANOV-C-1</td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Article</td><td style="padding:8px;border-bottom:1px solid #eee;">Thé & Infusions</td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Quantité</td><td style="padding:8px;border-bottom:1px solid #eee;">2</td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Montant</td><td style="padding:8px;border-bottom:1px solid #eee;">24.5€</td></tr>
+          <tr><td style="padding:8px;font-weight:bold;">Méthode</td><td style="padding:8px;">À retirer au restaurant</td></tr>
+        </table>
+        <div style="background:#f8f4e8;padding:16px;border-radius:8px;margin:16px 0;">
+          <p style="margin:0;font-size:15px;">Vous pouvez venir retirer votre commande au restaurant:<br><strong>12 Rue de la République, 25000 Besançon</strong></p>
+        </div>
+        <p style="margin-top:16px;">Pour toute information concernant votre commande, appelez-nous au <a href="tel:+33 1 45 67 89 00" style="color:#e3cb6b;">+33 1 45 67 89 00</a>.</p>
+        <hr style="border:none;border-top:1px solid #eee;margin:24px 0;"/>
+        <p style="color:#888;font-size:13px;">l'Anøv — · Besançon</p>
+      </div>
+    ",
+  "subject": "Confirmation de votre commande — l'Anøv",
+  "to": "client@example.com",
+}
+`;
+
+exports[`gabarits d'emails (snapshots) > commande prête (livraison) 1`] = `
+{
+  "attachments": undefined,
+  "from": "l'Anøv <noreply@anov.fr>",
+  "html": "
+      <div style="font-family:Georgia,serif;max-width:600px;margin:auto;color:#1a1a1a;">
+        <h1 style="font-size:28px;color:#e3cb6b;margin-bottom:8px;">l'Anøv</h1>
+        <h2 style="font-size:20px;font-weight:normal;">Votre commande est envoyée</h2>
+        <p>Bonjour Jean <Dupont>,</p>
+        <p>Votre commande a été envoyée et est en cours de livraison.</p>
+        <table style="border-collapse:collapse;width:100%;margin:16px 0;">
+          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Référence</td><td style="padding:8px;border-bottom:1px solid #eee;">ANOV-C-1</td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Article</td><td style="padding:8px;border-bottom:1px solid #eee;">Thé & Infusions</td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Quantité</td><td style="padding:8px;border-bottom:1px solid #eee;">2</td></tr>
+          <tr><td style="padding:8px;font-weight:bold;">Montant</td><td style="padding:8px;">24.5€</td></tr>
+        </table>
+        <div style="background:#f8f4e8;padding:16px;border-radius:8px;margin:16px 0;">
+          <p style="margin:0;font-size:15px;">
+            Vous pouvez suivre l&apos;état de votre livraison avec le numéro de suivi qui vous a été communiqué.
+          </p>
+        </div>
+        <p style="margin-top:16px;">Pour toute information concernant votre commande, appelez-nous au <a href="tel:+33 1 45 67 89 00" style="color:#e3cb6b;">+33 1 45 67 89 00</a>.</p>
+        <hr style="border:none;border-top:1px solid #eee;margin:24px 0;"/>
+        <p style="color:#888;font-size:13px;">l'Anøv — · Besançon</p>
+      </div>
+    ",
+  "subject": "Votre commande est envoyée — l'Anøv",
+  "to": "client@example.com",
+}
+`;
+
+exports[`gabarits d'emails (snapshots) > commande prête (retrait) 1`] = `
+{
+  "attachments": undefined,
+  "from": "l'Anøv <noreply@anov.fr>",
+  "html": "
+      <div style="font-family:Georgia,serif;max-width:600px;margin:auto;color:#1a1a1a;">
+        <h1 style="font-size:28px;color:#e3cb6b;margin-bottom:8px;">l'Anøv</h1>
+        <h2 style="font-size:20px;font-weight:normal;">Votre commande est prête</h2>
+        <p>Bonjour Jean <Dupont>,</p>
+        <p>Votre commande est prête à être retirée au restaurant.</p>
+        <table style="border-collapse:collapse;width:100%;margin:16px 0;">
+          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Référence</td><td style="padding:8px;border-bottom:1px solid #eee;">ANOV-C-1</td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Article</td><td style="padding:8px;border-bottom:1px solid #eee;">Thé & Infusions</td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Quantité</td><td style="padding:8px;border-bottom:1px solid #eee;">2</td></tr>
+          <tr><td style="padding:8px;font-weight:bold;">Montant</td><td style="padding:8px;">24.5€</td></tr>
+        </table>
+        <div style="background:#f8f4e8;padding:16px;border-radius:8px;margin:16px 0;">
+          <p style="margin:0;font-size:15px;">
+            Vous pouvez venir retirer votre commande au restaurant:<br><strong>12 Rue de la République, 25000 Besançon</strong>. Nous attendons votre venue !
+          </p>
+        </div>
+        <p style="margin-top:16px;">Pour toute information concernant votre commande, appelez-nous au <a href="tel:+33 1 45 67 89 00" style="color:#e3cb6b;">+33 1 45 67 89 00</a>.</p>
+        <hr style="border:none;border-top:1px solid #eee;margin:24px 0;"/>
+        <p style="color:#888;font-size:13px;">l'Anøv — · Besançon</p>
+      </div>
+    ",
+  "subject": "Votre commande est prête — l'Anøv",
+  "to": "client@example.com",
+}
+`;
+
+exports[`gabarits d'emails (snapshots) > confirmation 1`] = `
+{
+  "attachments": [
+    "reservation.ics",
+  ],
+  "from": "l'Anøv <noreply@anov.fr>",
+  "html": "
+      <div style="font-family:Georgia,serif;max-width:600px;margin:auto;color:#1a1a1a;">
+        <h1 style="font-size:28px;color:#e3cb6b;margin-bottom:8px;">l'Anøv</h1>
+        <h2 style="font-size:20px;font-weight:normal;">Votre réservation est confirmée</h2>
+        <p>Bonjour Jean <Dupont>,</p>
+        <p>Nous avons bien enregistré votre réservation :</p>
+        <table style="border-collapse:collapse;width:100%;margin:16px 0;">
+          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Date</td><td style="padding:8px;border-bottom:1px solid #eee;">mardi 3 novembre</td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Heure</td><td style="padding:8px;border-bottom:1px solid #eee;">19:30</td></tr>
+          <tr><td style="padding:8px;font-weight:bold;">Couverts</td><td style="padding:8px;">4 personnes</td></tr>
+        </table>
+        <p style="margin-top:16px;">Besoin d&apos;annuler ?<br/>
+          Appelez-nous au <a href="tel:+33 1 45 67 89 00" style="color:#e3cb6b;">+33 1 45 67 89 00</a>
+        </p>
+        <hr style="border:none;border-top:1px solid #eee;margin:24px 0;"/>
+        <p style="color:#888;font-size:13px;">l'Anøv — · Besançon</p>
+      </div>
+    ",
+  "subject": "Confirmation de votre réservation — l'Anøv",
+  "to": "client@example.com",
+}
+`;
+
+exports[`gabarits d'emails (snapshots) > contact (confirmation) 1`] = `
+{
+  "attachments": undefined,
+  "from": "l'Anøv <noreply@anov.fr>",
+  "html": "
+      <div style="font-family:Georgia,serif;max-width:600px;margin:auto;color:#1a1a1a;">
+        <h1 style="font-size:28px;color:#e3cb6b;margin-bottom:8px;">l'Anøv</h1>
+        <h2 style="font-size:20px;font-weight:normal;">Nous avons bien reçu votre message</h2>
+        <p>Bonjour Jean <Dupont>,</p>
+        <p>Merci de nous avoir contactés. Nous avons bien reçu votre message et nous vous répondrons dans les plus brefs délais.</p>
+        <p>À très bientôt !</p>
+        <hr style="border:none;border-top:1px solid #eee;margin:24px 0;"/>
+        <p style="color:#888;font-size:13px;">l'Anøv — · Besançon</p>
+      </div>
+    ",
+  "subject": "Message reçu — l'Anøv",
+  "to": "client@example.com",
+}
+`;
+
+exports[`gabarits d'emails (snapshots) > contact (notification) 1`] = `
+{
+  "attachments": undefined,
+  "from": "l'Anøv <noreply@anov.fr>",
+  "html": "
+      <div style="font-family:Georgia,serif;max-width:600px;margin:auto;color:#1a1a1a;">
+        <h1 style="font-size:28px;color:#e3cb6b;margin-bottom:8px;">l'Anøv</h1>
+        <h2 style="font-size:20px;font-weight:normal;">Nouveau message de contact</h2>
+        <table style="border-collapse:collapse;width:100%;margin:16px 0;">
+          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Nom</td><td style="padding:8px;border-bottom:1px solid #eee;">Jean <b>Dupont</b></td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Email</td><td style="padding:8px;border-bottom:1px solid #eee;">jean@example.com</td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Sujet</td><td style="padding:8px;border-bottom:1px solid #eee;">Question & réponse</td></tr>
+        </table>
+        <div style="padding:16px;background:#f5f5f5;border-left:4px solid #e3cb6b;margin:16px 0;">
+          <p style="margin:0;white-space:pre-wrap;">Bonjour
+Ligne 2 <script></p>
+        </div>
+        <hr style="border:none;border-top:1px solid #eee;margin:24px 0;"/>
+        <p style="color:#888;font-size:13px;">Pour répondre, utilisez l'adresse : jean@example.com</p>
+      </div>
+    ",
+  "replyTo": "jean@example.com",
+  "subject": "[Contact l'Anøv] Question & réponse",
+  "to": "contact@anovrestaurant.fr",
+}
+`;
+
+exports[`gabarits d'emails (snapshots) > offre gourmande (rappel) 1`] = `
+{
+  "attachments": undefined,
+  "from": "l'Anøv <noreply@anov.fr>",
+  "html": "
+      <div style="font-family:Georgia,serif;max-width:600px;margin:auto;color:#1a1a1a;">
+        <h1 style="font-size:28px;color:#e3cb6b;margin-bottom:8px;">l'Anøv</h1>
+        <h2 style="font-size:20px;font-weight:normal;">Rappel d'expiration</h2>
+        <p>Bonjour,</p>
+        <p>Cette offre gourmande arrive à expiration sous peu :</p>
+        <div style="background:#f8f4e8;padding:24px;border-radius:8px;margin:24px 0;text-align:center;">
+          <p style="font-size:14px;color:#888;margin:0 0 8px 0;">Offre gourmande</p>
+          <p style="font-size:28px;color:#e3cb6b;font-weight:bold;margin:0 0 16px 0;">Box Macarons</p>
+          <p style="font-size:14px;color:#888;margin:0 0 8px 0;">Code de l'offre</p>
+          <p style="font-size:24px;color:#1a1a1a;font-weight:bold;letter-spacing:2px;margin:0;font-family:monospace;">ANOV-OG-AAAA-BBBB</p>
+        </div>
+        <p><strong>Date d'expiration :</strong> 15 janvier 2030</p>
+        <p style="margin-top:16px;">
+          Cette offre gourmande sera <strong>expirée</strong> après cette date et ne pourra plus être utilisée.
+        </p>
+        <p style="margin-top:16px;">
+          Vous pouvez l'utiliser avant cette date pour toute réservation chez l'Anøv.
+        </p>
+        <hr style="border:none;border-top:1px solid #eee;margin:24px 0;"/>
+        <p style="color:#888;font-size:13px;">l'Anøv — · Besançon</p>
+      </div>
+    ",
+  "subject": "Rappel — Votre offre gourmande expire bientôt l'Anøv",
+  "to": "client@example.com",
+}
+`;
+
+exports[`gabarits d'emails (snapshots) > offre gourmande 1`] = `
+{
+  "attachments": undefined,
+  "from": "l'Anøv <noreply@anov.fr>",
+  "html": "
+      <div style="font-family:Georgia,serif;max-width:600px;margin:auto;color:#1a1a1a;">
+        <h1 style="font-size:28px;color:#e3cb6b;margin-bottom:8px;">l'Anøv</h1>
+        <h2 style="font-size:20px;font-weight:normal;">Vous avez reçu une offre gourmande !</h2>
+        
+          <div style="padding:16px;background:#f5f5f5;border-left:4px solid #e3cb6b;margin:16px 0;">
+            <p style="margin:0;white-space:pre-wrap;font-style:italic;">Régalez-vous</p>
+          </div>
+        
+        <p>Félicitations ! Vous avez reçu une offre gourmande pour une expérience culinaire signature chez l'Anøv.</p>
+        <div style="background:#f8f4e8;padding:24px;border-radius:8px;margin:24px 0;text-align:center;">
+          <p style="font-size:14px;color:#888;margin:0 0 8px 0;">Offre gourmande</p>
+          <p style="font-size:28px;color:#e3cb6b;font-weight:bold;margin:0 0 8px 0;">Box Macarons</p>
+          <p style="font-size:14px;color:#555;margin:0 0 16px 0;">12 macarons</p>
+          <p style="font-size:14px;color:#888;margin:0 0 8px 0;">Code de l'offre</p>
+          <p style="font-size:24px;color:#1a1a1a;font-weight:bold;letter-spacing:2px;margin:0;font-family:monospace;">ANOV-OG-AAAA-BBBB</p>
+        </div>
+        <p><strong>Comment utiliser votre offre gourmande :</strong></p>
+        <ol style="line-height:1.8;">
+          <li>Réservez votre table sur notre site ou par téléphone</li>
+          <li>Présentez ce code lors de votre visite</li>
+          <li>Profitez de votre expérience gastronomique !</li>
+        </ol>
+        <p style="color:#888;font-size:13px;margin-top:24px;">
+          Valable jusqu'au 15 janvier 2030<br/>
+          Cette offre gourmande est valable pour toute réservation chez l'Anøv.
+        </p>
+        <hr style="border:none;border-top:1px solid #eee;margin:24px 0;"/>
+        <p style="color:#888;font-size:13px;">l'Anøv — · Besançon</p>
+      </div>
+    ",
+  "subject": "Vous avez reçu une offre gourmande l'Anøv",
+  "to": "client@example.com",
+}
+`;
+
+exports[`gabarits d'emails (snapshots) > offre gourmande minimale 1`] = `
+{
+  "attachments": undefined,
+  "from": "l'Anøv <noreply@anov.fr>",
+  "html": "
+      <div style="font-family:Georgia,serif;max-width:600px;margin:auto;color:#1a1a1a;">
+        <h1 style="font-size:28px;color:#e3cb6b;margin-bottom:8px;">l'Anøv</h1>
+        <h2 style="font-size:20px;font-weight:normal;">Vous avez reçu une offre gourmande !</h2>
+        
+        <p>Félicitations ! Vous avez reçu une offre gourmande pour une expérience culinaire signature chez l'Anøv.</p>
+        <div style="background:#f8f4e8;padding:24px;border-radius:8px;margin:24px 0;text-align:center;">
+          <p style="font-size:14px;color:#888;margin:0 0 8px 0;">Offre gourmande</p>
+          <p style="font-size:28px;color:#e3cb6b;font-weight:bold;margin:0 0 8px 0;">Box Macarons</p>
+          
+          <p style="font-size:14px;color:#888;margin:0 0 8px 0;">Code de l'offre</p>
+          <p style="font-size:24px;color:#1a1a1a;font-weight:bold;letter-spacing:2px;margin:0;font-family:monospace;">ANOV-OG-AAAA-BBBB</p>
+        </div>
+        <p><strong>Comment utiliser votre offre gourmande :</strong></p>
+        <ol style="line-height:1.8;">
+          <li>Réservez votre table sur notre site ou par téléphone</li>
+          <li>Présentez ce code lors de votre visite</li>
+          <li>Profitez de votre expérience gastronomique !</li>
+        </ol>
+        <p style="color:#888;font-size:13px;margin-top:24px;">
+          Valable jusqu'au 15 janvier 2030<br/>
+          Cette offre gourmande est valable pour toute réservation chez l'Anøv.
+        </p>
+        <hr style="border:none;border-top:1px solid #eee;margin:24px 0;"/>
+        <p style="color:#888;font-size:13px;">l'Anøv — · Besançon</p>
+      </div>
+    ",
+  "subject": "Vous avez reçu une offre gourmande l'Anøv",
+  "to": "client@example.com",
+}
+`;
+
+exports[`gabarits d'emails (snapshots) > reminder 1`] = `
+{
+  "attachments": [
+    "reservation.ics",
+  ],
+  "from": "l'Anøv <noreply@anov.fr>",
+  "html": "
+      <div style="font-family:Georgia,serif;max-width:600px;margin:auto;color:#1a1a1a;">
+        <h1 style="font-size:28px;color:#e3cb6b;margin-bottom:8px;">l'Anøv</h1>
+        <h2 style="font-size:20px;font-weight:normal;">Rappel de votre réservation</h2>
+        <p>Bonjour Jean <Dupont>,</p>
+        <p>Nous vous rappelons votre prochaine réservation :</p>
+        <table style="border-collapse:collapse;width:100%;margin:16px 0;">
+          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Date</td><td style="padding:8px;border-bottom:1px solid #eee;">mardi 3 novembre</td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Heure</td><td style="padding:8px;border-bottom:1px solid #eee;">19:30</td></tr>
+          <tr><td style="padding:8px;font-weight:bold;">Couverts</td><td style="padding:8px;">4 personnes</td></tr>
+        </table>
+        <p style="margin-top:16px;">Votre réservation est prévue dans 2 jours.</p>
+        <p style="margin-top:16px;">Besoin d&apos;annuler ou modifier ?<br/>
+          Appelez-nous au <a href="tel:+33 1 45 67 89 00" style="color:#e3cb6b;">+33 1 45 67 89 00</a>
+        </p>
+        <hr style="border:none;border-top:1px solid #eee;margin:24px 0;"/>
+        <p style="color:#888;font-size:13px;">l'Anøv — · Besançon</p>
+      </div>
+    ",
+  "subject": "Rappel — Votre réservation chez l'Anøv",
+  "to": "client@example.com",
+}
+`;
+
+exports[`gabarits d'emails (snapshots) > reservation indisponible 1`] = `
+{
+  "attachments": undefined,
+  "from": "l'Anøv <noreply@anov.fr>",
+  "html": "
+      <div style="font-family:Georgia,serif;max-width:600px;margin:auto;color:#1a1a1a;">
+        <h1 style="font-size:28px;color:#e3cb6b;margin-bottom:8px;">l'Anøv</h1>
+        <h2 style="font-size:20px;font-weight:normal;">Nous sommes désolés, votre réservation n&apos;a pas pu être confirmée</h2>
+        <p>Bonjour Jean &lt;Dupont&gt;,</p>
+        <p>La table que nous vous avions réservée pour le <strong>mardi 3 novembre à 19:30</strong> n&apos;était plus disponible au moment où votre paiement a été validé. Nous n&apos;avons donc pas pu confirmer votre réservation.</p>
+        <p>Votre paiement a été <strong>intégralement remboursé</strong> de <strong>80,00&nbsp;€</strong>. Selon votre banque, le montant apparaîtra sur votre compte sous quelques jours ouvrés.</p>
+        <p>Vous pouvez réserver un autre créneau sur notre site, ou nous appeler au <a href="tel:+33 1 45 67 89 00" style="color:#e3cb6b;">+33 1 45 67 89 00</a> : nous ferons tout notre possible pour vous accueillir.</p>
+        <hr style="border:none;border-top:1px solid #eee;margin:24px 0;"/>
+        <p style="color:#888;font-size:13px;">l'Anøv — · Besançon</p>
+      </div>
+    ",
+  "subject": "Votre réservation n'a pas pu être confirmée — l'Anøv",
+  "to": "client@example.com",
+}
+`;
+
+exports[`gabarits d'emails (snapshots) > reservation indisponible sans montant 1`] = `
+{
+  "attachments": undefined,
+  "from": "l'Anøv <noreply@anov.fr>",
+  "html": "
+      <div style="font-family:Georgia,serif;max-width:600px;margin:auto;color:#1a1a1a;">
+        <h1 style="font-size:28px;color:#e3cb6b;margin-bottom:8px;">l'Anøv</h1>
+        <h2 style="font-size:20px;font-weight:normal;">Nous sommes désolés, votre réservation n&apos;a pas pu être confirmée</h2>
+        <p>Bonjour Jean &lt;Dupont&gt;,</p>
+        <p>La table que nous vous avions réservée pour le <strong>mardi 3 novembre à 19:30</strong> n&apos;était plus disponible au moment où votre paiement a été validé. Nous n&apos;avons donc pas pu confirmer votre réservation.</p>
+        <p>Votre paiement a été <strong>intégralement remboursé</strong>. Selon votre banque, le montant apparaîtra sur votre compte sous quelques jours ouvrés.</p>
+        <p>Vous pouvez réserver un autre créneau sur notre site, ou nous appeler au <a href="tel:+33 1 45 67 89 00" style="color:#e3cb6b;">+33 1 45 67 89 00</a> : nous ferons tout notre possible pour vous accueillir.</p>
+        <hr style="border:none;border-top:1px solid #eee;margin:24px 0;"/>
+        <p style="color:#888;font-size:13px;">l'Anøv — · Besançon</p>
+      </div>
+    ",
+  "subject": "Votre réservation n'a pas pu être confirmée — l'Anøv",
+  "to": "client@example.com",
+}
+`;

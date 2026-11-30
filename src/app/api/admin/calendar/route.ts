@@ -1,3 +1,4 @@
+import { parseOpeningDays, parseOpeningSlots } from "@/lib/opening";
 import { toIsoDate } from "@/lib/utils/date";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
@@ -27,8 +28,8 @@ export async function GET(req: NextRequest) {
   });
 
   const globalMealDuration = settings.mealDuration; // en minutes, multiple de 30
-  const globalOpeningDays: number[] = JSON.parse(settings.openingDays);
-  const globalSlots: string[] = JSON.parse(settings.openingSlots);
+  const globalOpeningDays = parseOpeningDays(settings.openingDays);
+  const globalSlots = parseOpeningSlots(settings.openingSlots);
 
   // Capacité d'un service = places des tables du pool en ligne (hors tables walk-in)
   const poolTables = onlinePool(
@@ -179,7 +180,7 @@ export async function GET(req: NextRequest) {
     if (override) {
       effectiveOpen = !override.closed;
       effectiveSlots = override.openingSlots
-        ? (JSON.parse(override.openingSlots) as string[])
+        ? parseOpeningSlots(override.openingSlots)
         : globalSlots;
     } else {
       effectiveOpen = isGloballyOpen;
@@ -234,7 +235,7 @@ export async function GET(req: NextRequest) {
         ? {
             closed: override.closed,
             openingSlots: override.openingSlots
-              ? (JSON.parse(override.openingSlots) as string[])
+              ? parseOpeningSlots(override.openingSlots)
               : null,
           }
         : null,

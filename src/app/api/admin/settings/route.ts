@@ -1,3 +1,4 @@
+import { parseOpeningDays, parseOpeningSlots } from "@/lib/opening";
 import { toIsoDate } from "@/lib/utils/date";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
@@ -16,8 +17,8 @@ export async function GET() {
 
   return NextResponse.json({
     mealDuration: settings.mealDuration,
-    openingDays: JSON.parse(settings.openingDays) as number[],
-    openingSlots: JSON.parse(settings.openingSlots) as string[],
+    openingDays: parseOpeningDays(settings.openingDays),
+    openingSlots: parseOpeningSlots(settings.openingSlots),
     depositPerGuestCents: settings.depositPerGuestCents,
     daysBeforeReminder: (settings.daysBeforeReminder ?? 3) as number,
   });
@@ -62,10 +63,10 @@ export async function PUT(req: NextRequest) {
     where: { id: 1 },
   });
   const currentDays: number[] = current
-    ? (JSON.parse(current.openingDays) as number[])
+    ? parseOpeningDays(current.openingDays)
     : [];
   const currentSlots: string[] = current
-    ? (JSON.parse(current.openingSlots) as string[])
+    ? parseOpeningSlots(current.openingSlots)
     : [];
 
   const removedDays = currentDays.filter(
@@ -139,8 +140,8 @@ export async function PUT(req: NextRequest) {
 
   return NextResponse.json({
     mealDuration: settings.mealDuration,
-    openingDays: JSON.parse(settings.openingDays) as number[],
-    openingSlots: JSON.parse(settings.openingSlots) as string[],
+    openingDays: parseOpeningDays(settings.openingDays),
+    openingSlots: parseOpeningSlots(settings.openingSlots),
     depositPerGuestCents: settings.depositPerGuestCents,
     daysBeforeReminder: (settings.daysBeforeReminder ?? 3) as number,
   });

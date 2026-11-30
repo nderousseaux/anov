@@ -1,6 +1,6 @@
 import { toIsoDate } from "@/lib/utils/date";
 import { prisma } from "../prisma";
-import type { Prisma } from "../../generated/prisma";
+import type { Prisma } from "@/generated/prisma";
 import { buildConfigs, comboCapacity } from "./configs";
 import { isAvailable, planService } from "./canSeat";
 import { onlinePool, serviceOf } from "./service";

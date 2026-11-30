@@ -1,3 +1,4 @@
+import { parseOpeningDays, parseOpeningSlots } from "@/lib/opening";
 import { toIsoDate } from "@/lib/utils/date";
 import { prisma } from "./prisma";
 import {
@@ -50,17 +51,17 @@ async function getEffectiveConfig(
   ]);
 
   const globalOpeningDays: number[] = dbSettings
-    ? (JSON.parse(dbSettings.openingDays) as number[])
+    ? parseOpeningDays(dbSettings.openingDays)
     : DEFAULT_OPENING_DAYS;
   const globalSlots: string[] = dbSettings
-    ? (JSON.parse(dbSettings.openingSlots) as string[])
+    ? parseOpeningSlots(dbSettings.openingSlots)
     : DEFAULT_SLOTS;
 
   if (override) {
     if (override.closed) return null;
     return {
       effectiveSlots: override.openingSlots
-        ? (JSON.parse(override.openingSlots) as string[])
+        ? parseOpeningSlots(override.openingSlots)
         : globalSlots,
     };
   }
@@ -178,10 +179,10 @@ export async function getMonthServiceAvailability(
   ]);
 
   const globalOpeningDays: number[] = dbSettings
-    ? (JSON.parse(dbSettings.openingDays) as number[])
+    ? parseOpeningDays(dbSettings.openingDays)
     : DEFAULT_OPENING_DAYS;
   const globalSlots: string[] = dbSettings
-    ? (JSON.parse(dbSettings.openingSlots) as string[])
+    ? parseOpeningSlots(dbSettings.openingSlots)
     : DEFAULT_SLOTS;
 
   const overrideByDate = new Map<string, (typeof overrides)[0]>();
@@ -217,7 +218,7 @@ export async function getMonthServiceAvailability(
         continue;
       }
       effectiveSlots = override.openingSlots
-        ? (JSON.parse(override.openingSlots) as string[])
+        ? parseOpeningSlots(override.openingSlots)
         : globalSlots;
     } else {
       if (!globalOpeningDays.includes(dow)) {

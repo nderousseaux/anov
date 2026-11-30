@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { createReader } from "@keystatic/core/reader";
 import config from "@/keystatic.config";
-import { ReservationForm } from "@/components/features/ReservationForm";
+import { ReservationForm } from "@/components/reservation/ReservationForm";
 
 export default async function ReservationPage() {
   const reader = createReader(process.cwd(), config);

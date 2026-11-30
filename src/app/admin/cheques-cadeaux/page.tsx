@@ -4,10 +4,10 @@ import { validateEmail } from "@/lib/utils/validate";
 import { Suspense, useState, useEffect, useCallback } from "react";
 import { useSearchParams } from "next/navigation";
 import { AdminNav } from "@/components/admin/AdminNav";
-import { OfferStats } from "@/components/admin/OfferStats";
-import type { OfferStats as OfferStatsType } from "@/components/admin/types";
-import { GiftCardCard } from "@/components/admin/GiftCardCard";
-import { OfferFilters } from "@/components/admin/OfferFilters";
+import { OfferStats } from "@/components/admin/offers/OfferStats";
+import type { OfferStats as OfferStatsType } from "@/components/admin/offers/types";
+import { GiftCardCard } from "@/components/admin/offers/GiftCardCard";
+import { OfferFilters } from "@/components/admin/offers/OfferFilters";
 import { RefreshCw, Plus, Mail, X } from "lucide-react";
 
 interface GiftCard {

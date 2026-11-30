@@ -1,8 +1,8 @@
 import { createReader } from "@keystatic/core/reader";
-import { Hero } from "@/components/Hero";
-import { History } from "@/components/features/History";
-import { Gallery } from "@/components/features/Gallery";
-import { Contact } from "@/components/features/Contact";
+import { Hero } from "@/components/home/Hero";
+import { History } from "@/components/home/History";
+import { Gallery } from "@/components/home/Gallery";
+import { Contact } from "@/components/contact/Contact";
 import config from "@/keystatic.config";
 
 export default async function Page() {

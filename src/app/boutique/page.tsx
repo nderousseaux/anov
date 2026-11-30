@@ -1,12 +1,12 @@
 import { createReader } from "@keystatic/core/reader";
 import config from "@/keystatic.config";
-import { BoutiqueSectionClient } from "@/components/features/Boutique/BoutiqueSectionClient";
+import { BoutiqueSectionClient } from "@/components/boutique/BoutiqueSectionClient";
 
 import type {
   Product,
   GourmetOffer,
   BoutiqueContent,
-} from "@/components/features/Boutique/types";
+} from "@/components/boutique/types";
 
 export default async function BoutiquePage() {
   const reader = createReader(process.cwd(), config);

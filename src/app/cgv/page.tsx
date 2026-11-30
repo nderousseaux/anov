@@ -1,7 +1,7 @@
 import { createReader } from "@keystatic/core/reader";
 import config from "@/keystatic.config";
-import { LegalDocumentRenderer } from "@/components/shared/LegalDocumentRenderer";
-import { LegalLanguageNotice } from "@/components/shared/LegalLanguageNotice";
+import { LegalDocumentRenderer } from "@/components/legal/LegalDocumentRenderer";
+import { LegalLanguageNotice } from "@/components/legal/LegalLanguageNotice";
 
 export default async function CGVPage() {
   const reader = createReader(process.cwd(), config);

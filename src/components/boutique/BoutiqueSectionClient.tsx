@@ -1,9 +1,9 @@
 "use client";
 
 import { pickField } from "@/lib/langs";
-import { ProductGrid } from "@/components/features/Boutique/ProductGrid";
-import { GourmetOfferGrid } from "@/components/features/Boutique/GourmetOfferGrid";
-import { GiftCardButton } from "@/components/features/Boutique/GiftCardButton";
+import { ProductGrid } from "@/components/boutique/ProductGrid";
+import { GourmetOfferGrid } from "@/components/boutique/GourmetOfferGrid";
+import { GiftCardButton } from "@/components/boutique/GiftCardButton";
 import { Button } from "@/components/ui/button";
 import { ShoppingBag, Home, ArrowRight } from "lucide-react";
 import Image from "next/image";

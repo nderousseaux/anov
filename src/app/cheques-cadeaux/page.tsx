@@ -1,6 +1,6 @@
 import { createReader } from "@keystatic/core/reader";
 import config from "@/keystatic.config";
-import { ChequesCadeauxContent } from "@/components/shared/ChequesCadeauxContent";
+import { ChequesCadeauxContent } from "@/components/gift-cards/ChequesCadeauxContent";
 
 export default async function Page() {
   const reader = createReader(process.cwd(), config);

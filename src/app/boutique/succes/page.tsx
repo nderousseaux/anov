@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { BoutiqueSuccessClient } from "@/components/features/Boutique/BoutiqueSuccessClient";
+import { BoutiqueSuccessClient } from "@/components/boutique/BoutiqueSuccessClient";
 import { PostPaymentLoading } from "@/components/shared/PostPaymentScreen";
 
 export default async function BoutiqueSuccessPage() {

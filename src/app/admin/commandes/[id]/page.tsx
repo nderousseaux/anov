@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { AdminNav } from "@/components/admin/AdminNav";
-import { OrderDetailContent } from "@/components/admin/OrderDetailContent";
+import { OrderDetailContent } from "@/components/admin/orders/OrderDetailContent";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { getAdminFromCookies } from "@/lib/auth";

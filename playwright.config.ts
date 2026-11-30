@@ -7,6 +7,7 @@ export default defineConfig({
   retries: process.env.CI ? 2 : 0,
   workers: 1, // Un seul worker pour éviter les chevauchements
   reporter: "html",
+  snapshotPathTemplate: "{testDir}/__screenshots__/{projectName}/{arg}{ext}",
   use: {
     baseURL: "http://localhost:3000",
     trace: "on-first-retry",
@@ -15,7 +16,18 @@ export default defineConfig({
   projects: [
     {
       name: "chromium",
+      testIgnore: /visual\.spec\.ts/,
       use: { ...devices["Desktop Chrome"] },
+    },
+    {
+      name: "visual-desktop",
+      testMatch: /visual\.spec\.ts/,
+      use: { ...devices["Desktop Chrome"] },
+    },
+    {
+      name: "visual-mobile",
+      testMatch: /visual\.spec\.ts/,
+      use: { ...devices["Pixel 5"] },
     },
   ],
 

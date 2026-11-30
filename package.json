@@ -16,6 +16,8 @@
     "test:integration": "vitest run -c vitest.integration.config.ts",
     "test:e2e": "playwright test",
     "test:e2e:headless": "playwright test --headless",
+    "test:visual": "playwright test --project=visual-desktop --project=visual-mobile",
+    "test:visual:update": "playwright test --project=visual-desktop --project=visual-mobile --update-snapshots",
     "check:seating": "tsx scripts/check-seating-feasibility.ts",
     "cron:reminders": "tsx scripts/run-cron-reminders.ts",
     "cron:gift-card-reminders": "tsx scripts/run-cron-gift-card-reminders.ts",

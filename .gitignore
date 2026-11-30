@@ -27,3 +27,6 @@ playwright-report
 ACCES-SERVICES.md
 
 src/generated/prisma
+
+# références visuelles locales (régénérables)
+tests/__screenshots__

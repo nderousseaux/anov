@@ -3,22 +3,27 @@ import { config, fields, singleton } from "@keystatic/core";
 /**
  * Keystatic storage configuration
  *
- * En local : kind: 'local' fonctionne parfaitement
- * En production Vercel :
- * - kind: 'local' permet de lire le contenu existant mais pas de l'éditer (filesystem read-only après build)
- * - Pour éditer en production, utiliser kind: 'github' avec GitHub App
- *   Nécessite de configurer les variables d'environnement Vercel :
- *   - KEYSTATIC_GITHUB_CLIENT_ID
- *   - KEYSTATIC_GITHUB_CLIENT_SECRET
- *   - KEYSTATIC_SECRET
- *   - KEYSTATIC_GITHUB_REPOSITORY (format: owner/repo)
- * - Alternativement, éditer localement et déployer via Git
+ * En local : kind: 'local' modifie les fichiers directement sur le disque (branche git courante).
+ * En Vercel (Production / Preview) : kind: 'github' avec GitHub App.
+ *
+ * Branche dynamique selon l'environnement :
+ * - production (Vercel)  -> main (branche par défaut du repo)
+ * - preview (Vercel)     -> staging (via branchPrefix pour filtrer les branches staging/*)
+ * - local (localhost)    -> branche courante (kind: 'local' écrit sur le FS)
  */
+const isDev = process.env.NODE_ENV === "development";
+const isVercelPreview = process.env.VERCEL_ENV === "preview";
+
 export default config({
-  storage: {
-    kind: "github",
-    repo: "nderousseaux/anov",
-  },
+  storage: isDev
+    ? { kind: "local" }
+    : {
+        kind: "github",
+        repo: "nderousseaux/anov",
+        // En preview Vercel, on filtre pour afficher prioritairement les branches staging/*
+        // En production, pas de filtre (toutes les branches accessibles, main par défaut)
+        branchPrefix: isVercelPreview ? "staging" : undefined,
+      },
   singletons: {
     hero: singleton({
       label: "Hero",

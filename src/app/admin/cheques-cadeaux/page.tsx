@@ -1,5 +1,6 @@
 "use client";
 
+import { validateEmail } from "@/lib/utils/validate";
 import { Suspense, useState, useEffect, useCallback } from "react";
 import { useSearchParams } from "next/navigation";
 import { AdminNav } from "@/components/admin/AdminNav";
@@ -323,8 +324,7 @@ function GiftCardPageContent() {
       createFormData.recipientEmail.trim() !== ""
     ) {
       const emailValue = createFormData.recipientEmail.trim();
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(emailValue)) {
+      if (!validateEmail(emailValue)) {
         setError("Veuillez entrer une adresse email valide");
         return;
       }

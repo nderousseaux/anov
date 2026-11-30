@@ -1,5 +1,6 @@
 "use client";
 
+import { toIsoDate } from "@/lib/utils/date";
 import { useEffect, useState, useCallback, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { AdminNav } from "@/components/admin/AdminNav";
@@ -26,7 +27,7 @@ import {
   SelectContent,
   SelectItem,
   SelectTrigger,
-  SelectValue
+  SelectValue,
 } from "@/components/ui/select";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
@@ -178,7 +179,7 @@ function formatFullDate(dateStr: string): string {
 }
 
 function isToday(dateStr: string): boolean {
-  return dateStr === new Date().toISOString().split("T")[0];
+  return dateStr === toIsoDate(new Date());
 }
 
 function isPast(dateStr: string): boolean {
@@ -215,7 +216,7 @@ export default function AdminReservationsPage() {
     const first = new Date(Date.UTC(currentMonth.year, currentMonth.month, 1));
     const dow = first.getUTCDay();
     first.setUTCDate(first.getUTCDate() - (dow === 0 ? 6 : dow - 1));
-    return first.toISOString().split("T")[0];
+    return toIsoDate(first);
   }, [currentMonth]);
   const calendarDaysCount = useMemo(() => {
     const last = new Date(
@@ -289,17 +290,27 @@ export default function AdminReservationsPage() {
   const fetchEvents = useCallback(async () => {
     const res = await fetch("/api/admin/events");
     if (res.ok) {
-      const data: Array<{ id: string; titleFr: string; descriptionFr: string; startDate: string; endDate: string; startService: string | null; endService: string | null }> = await res.json();
+      const data: Array<{
+        id: string;
+        titleFr: string;
+        descriptionFr: string;
+        startDate: string;
+        endDate: string;
+        startService: string | null;
+        endService: string | null;
+      }> = await res.json();
       // Transform to include localized fields for admin (French by default)
-      setEvents(data.map((e) => ({
-        id: e.id,
-        title: e.titleFr,
-        description: e.descriptionFr,
-        startDate: e.startDate,
-        endDate: e.endDate,
-        startService: e.startService,
-        endService: e.endService,
-      })));
+      setEvents(
+        data.map((e) => ({
+          id: e.id,
+          title: e.titleFr,
+          description: e.descriptionFr,
+          startDate: e.startDate,
+          endDate: e.endDate,
+          startService: e.startService,
+          endService: e.endService,
+        })),
+      );
     }
   }, []);
 
@@ -864,9 +875,13 @@ export default function AdminReservationsPage() {
 
             {/* List existing events */}
             <div className="space-y-3">
-              <h3 className="text-sm font-medium text-primary">Événements existants</h3>
+              <h3 className="text-sm font-medium text-primary">
+                Événements existants
+              </h3>
               {events.length === 0 ? (
-                <p className="text-xs text-muted-foreground italic">Aucun événement pour le moment</p>
+                <p className="text-xs text-muted-foreground italic">
+                  Aucun événement pour le moment
+                </p>
               ) : (
                 <div className="space-y-2 max-h-64 overflow-y-auto">
                   {events.map((event) => (
@@ -876,12 +891,29 @@ export default function AdminReservationsPage() {
                     >
                       <div className="flex items-center justify-between">
                         <div>
-                          <div className="font-medium text-sm">{event.title}</div>
-                          <div className="text-xs text-muted-foreground line-clamp-1">{event.description}</div>
+                          <div className="font-medium text-sm">
+                            {event.title}
+                          </div>
+                          <div className="text-xs text-muted-foreground line-clamp-1">
+                            {event.description}
+                          </div>
                         </div>
                         <div className="text-xs text-muted-foreground flex items-center gap-2">
-                          <span>{new Date(event.startDate).toLocaleDateString("fr-FR")} → {new Date(event.endDate).toLocaleDateString("fr-FR")}</span>
-                          <Button variant="ghost" size="sm" onClick={() => handleDeleteEvent(event.id)} className="text-destructive hover:bg-destructive/10 p-1">
+                          <span>
+                            {new Date(event.startDate).toLocaleDateString(
+                              "fr-FR",
+                            )}{" "}
+                            →{" "}
+                            {new Date(event.endDate).toLocaleDateString(
+                              "fr-FR",
+                            )}
+                          </span>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => handleDeleteEvent(event.id)}
+                            className="text-destructive hover:bg-destructive/10 p-1"
+                          >
                             <Trash2 size={12} />
                           </Button>
                         </div>
@@ -894,47 +926,85 @@ export default function AdminReservationsPage() {
 
             {/* Create new event form */}
             <div className="border-t border-primary/10 pt-6 space-y-4">
-              <h3 className="text-sm font-medium text-primary">Créer un nouvel événement</h3>
+              <h3 className="text-sm font-medium text-primary">
+                Créer un nouvel événement
+              </h3>
               <div className="grid gap-4 md:grid-cols-2">
                 <div className="space-y-2">
                   <label className="text-xs font-medium">Titre 🇫🇷</label>
-                  <Input value={eventTitleFr} onChange={(e) => setEventTitleFr(e.target.value)} placeholder="Ex: Saint-Valentin" />
+                  <Input
+                    value={eventTitleFr}
+                    onChange={(e) => setEventTitleFr(e.target.value)}
+                    placeholder="Ex: Saint-Valentin"
+                  />
                 </div>
                 <div className="space-y-2">
                   <label className="text-xs font-medium">Titre 🇬🇧</label>
-                  <Input value={eventTitleEn} onChange={(e) => setEventTitleEn(e.target.value)} placeholder="Ex: Valentine's Day" />
+                  <Input
+                    value={eventTitleEn}
+                    onChange={(e) => setEventTitleEn(e.target.value)}
+                    placeholder="Ex: Valentine's Day"
+                  />
                 </div>
                 <div className="space-y-2">
                   <label className="text-xs font-medium">Titre 🇩🇪</label>
-                  <Input value={eventTitleDe} onChange={(e) => setEventTitleDe(e.target.value)} placeholder="Ex: Valentinstag" />
+                  <Input
+                    value={eventTitleDe}
+                    onChange={(e) => setEventTitleDe(e.target.value)}
+                    placeholder="Ex: Valentinstag"
+                  />
                 </div>
               </div>
               <div className="grid gap-4 md:grid-cols-2">
                 <div className="space-y-2 md:col-span-2">
                   <label className="text-xs font-medium">Description 🇫🇷</label>
-                  <textarea value={eventDescriptionFr} onChange={(e) => setEventDescriptionFr(e.target.value)} placeholder="Le menu sera changé et la salle décorée pour l'occasion..." className="w-full min-h-[80px] bg-background/30 border border-primary/30 text-foreground text-sm rounded-md p-2" />
+                  <textarea
+                    value={eventDescriptionFr}
+                    onChange={(e) => setEventDescriptionFr(e.target.value)}
+                    placeholder="Le menu sera changé et la salle décorée pour l'occasion..."
+                    className="w-full min-h-[80px] bg-background/30 border border-primary/30 text-foreground text-sm rounded-md p-2"
+                  />
                 </div>
               </div>
               <div className="grid gap-4 md:grid-cols-2">
                 <div className="space-y-2 md:col-span-2">
                   <label className="text-xs font-medium">Description 🇬🇧</label>
-                  <textarea value={eventDescriptionEn} onChange={(e) => setEventDescriptionEn(e.target.value)} placeholder="The menu will be changed and the room decorated for the occasion..." className="w-full min-h-[80px] bg-background/30 border border-primary/30 text-foreground text-sm rounded-md p-2" />
+                  <textarea
+                    value={eventDescriptionEn}
+                    onChange={(e) => setEventDescriptionEn(e.target.value)}
+                    placeholder="The menu will be changed and the room decorated for the occasion..."
+                    className="w-full min-h-[80px] bg-background/30 border border-primary/30 text-foreground text-sm rounded-md p-2"
+                  />
                 </div>
               </div>
               <div className="grid gap-4 md:grid-cols-2">
                 <div className="space-y-2 md:col-span-2">
                   <label className="text-xs font-medium">Description 🇩🇪</label>
-                  <textarea value={eventDescriptionDe} onChange={(e) => setEventDescriptionDe(e.target.value)} placeholder="Das Menü wird geändert und der Raum für den Anlass dekoriert..." className="w-full min-h-[80px] bg-background/30 border border-primary/30 text-foreground text-sm rounded-md p-2" />
+                  <textarea
+                    value={eventDescriptionDe}
+                    onChange={(e) => setEventDescriptionDe(e.target.value)}
+                    placeholder="Das Menü wird geändert und der Raum für den Anlass dekoriert..."
+                    className="w-full min-h-[80px] bg-background/30 border border-primary/30 text-foreground text-sm rounded-md p-2"
+                  />
                 </div>
               </div>
               <div className="grid gap-4 md:grid-cols-2">
                 <div className="space-y-2">
                   <label className="text-xs font-medium">Date de début</label>
-                  <Input type="date" value={eventStartDate} onChange={(e) => setEventStartDate(e.target.value)} />
+                  <Input
+                    type="date"
+                    value={eventStartDate}
+                    onChange={(e) => setEventStartDate(e.target.value)}
+                  />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-xs font-medium">Service de début</label>
-                  <Select value={eventStartService} onValueChange={(v) => setEventStartService(v)}>
+                  <label className="text-xs font-medium">
+                    Service de début
+                  </label>
+                  <Select
+                    value={eventStartService}
+                    onValueChange={(v) => setEventStartService(v)}
+                  >
                     <SelectTrigger className="bg-background/30 border-primary/30 text-foreground">
                       <SelectValue placeholder="Service de début" />
                     </SelectTrigger>
@@ -949,11 +1019,18 @@ export default function AdminReservationsPage() {
               <div className="grid gap-4 md:grid-cols-2">
                 <div className="space-y-2">
                   <label className="text-xs font-medium">Date de fin</label>
-                  <Input type="date" value={eventEndDate} onChange={(e) => setEventEndDate(e.target.value)} />
+                  <Input
+                    type="date"
+                    value={eventEndDate}
+                    onChange={(e) => setEventEndDate(e.target.value)}
+                  />
                 </div>
                 <div className="space-y-2">
                   <label className="text-xs font-medium">Service de fin</label>
-                  <Select value={eventEndService} onValueChange={(v) => setEventEndService(v)}>
+                  <Select
+                    value={eventEndService}
+                    onValueChange={(v) => setEventEndService(v)}
+                  >
                     <SelectTrigger className="bg-background/30 border-primary/30 text-foreground">
                       <SelectValue placeholder="Service de fin" />
                     </SelectTrigger>
@@ -967,7 +1044,17 @@ export default function AdminReservationsPage() {
               </div>
               <Button
                 onClick={handleCreateEvent}
-                disabled={savingEvent || !eventTitleFr || !eventTitleEn || !eventTitleDe || !eventDescriptionFr || !eventDescriptionEn || !eventDescriptionDe || !eventStartDate || !eventEndDate}
+                disabled={
+                  savingEvent ||
+                  !eventTitleFr ||
+                  !eventTitleEn ||
+                  !eventTitleDe ||
+                  !eventDescriptionFr ||
+                  !eventDescriptionEn ||
+                  !eventDescriptionDe ||
+                  !eventStartDate ||
+                  !eventEndDate
+                }
                 className="w-full bg-primary/20 text-primary border border-primary/40 hover:bg-primary/30"
                 size="sm"
               >
@@ -1116,8 +1203,15 @@ export default function AdminReservationsPage() {
                             </span>
                           )}
                           {day.events && day.events.length > 0 && (
-                            <span className="text-[9px] px-1 py-0.5 rounded bg-purple-600/20 text-purple-400 border border-purple-600/30 leading-none" title={day.events.map(e => e.title).join(", ")}>
-                              <CalendarDays size={9} className="inline mr-0.5" /> {day.events.length}
+                            <span
+                              className="text-[9px] px-1 py-0.5 rounded bg-purple-600/20 text-purple-400 border border-purple-600/30 leading-none"
+                              title={day.events.map((e) => e.title).join(", ")}
+                            >
+                              <CalendarDays
+                                size={9}
+                                className="inline mr-0.5"
+                              />{" "}
+                              {day.events.length}
                             </span>
                           )}
                         </div>

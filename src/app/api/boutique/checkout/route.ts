@@ -1,3 +1,4 @@
+import { generateCode } from "@/lib/codes";
 import { NextRequest, NextResponse } from "next/server";
 import { stripe } from "@/lib/stripe";
 import { prisma } from "@/lib/prisma";
@@ -87,7 +88,7 @@ export async function POST(req: NextRequest) {
     }
 
     // Générer un code unique pour la commande
-    const code = generateOrderCode();
+    const code = generateCode("ANOV-PO");
 
     // Créer la commande dans la base de données
     const now = new Date();
@@ -187,21 +188,4 @@ export async function POST(req: NextRequest) {
       { status: 500 },
     );
   }
-}
-
-/**
- * Génère un code unique pour la commande
- * Format : ANOV-PO-XXXX-XXXX (product order)
- */
-function generateOrderCode(): string {
-  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  const part1 = Array.from(
-    { length: 4 },
-    () => chars[Math.floor(Math.random() * chars.length)],
-  ).join("");
-  const part2 = Array.from(
-    { length: 4 },
-    () => chars[Math.floor(Math.random() * chars.length)],
-  ).join("");
-  return `ANOV-PO-${part1}-${part2}`;
 }

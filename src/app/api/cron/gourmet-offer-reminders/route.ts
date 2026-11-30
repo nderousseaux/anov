@@ -1,26 +1,18 @@
+import { toIsoDate, formatExpiryDate } from "@/lib/utils/date";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { rejectUnauthorizedCron, dayRange } from "@/lib/cron";
 import { sendGourmetOfferExpirationReminder } from "@/lib/email";
 
 // Protégé par un secret pour appels Vercel Cron
 export async function GET(req: NextRequest) {
-  const cronSecret = req.headers.get("x-cron-secret");
-  if (process.env.CRON_SECRET && cronSecret !== process.env.CRON_SECRET) {
-    return NextResponse.json({ error: "Non autorisé" }, { status: 401 });
-  }
+  const unauthorized = rejectUnauthorizedCron(req);
+  if (unauthorized) return unauthorized;
 
   const now = new Date();
 
   // Calculer la date cible : 30 jours à partir d'aujourd'hui
-  const targetDate = new Date(now);
-  targetDate.setDate(targetDate.getDate() + 30);
-
-  // Définir la plage horaire : journée entière de J + 30 jours
-  const startOfDay = new Date(targetDate);
-  startOfDay.setHours(0, 0, 0, 0);
-
-  const endOfDay = new Date(targetDate);
-  endOfDay.setHours(23, 59, 59, 999);
+  const { targetDate, startOfDay, endOfDay } = dayRange(30, now);
 
   // Rechercher les offres gourmandes :
   // - status = ACTIVE (seules les offres actives sont envoyées, pas IN_PROGRESS qui expire en 10min)
@@ -43,13 +35,7 @@ export async function GET(req: NextRequest) {
   let emailsSent = 0;
 
   for (const offer of gourmetOffers) {
-    const formattedExpiresAt = offer.expiresAt
-      ? offer.expiresAt.toLocaleDateString("fr-FR", {
-          day: "numeric",
-          month: "long",
-          year: "numeric",
-        })
-      : "";
+    const formattedExpiresAt = formatExpiryDate(offer.expiresAt);
 
     if (offer.recipientEmail) {
       try {
@@ -77,6 +63,6 @@ export async function GET(req: NextRequest) {
 
   return NextResponse.json({
     emailsSent,
-    dateTarget: targetDate.toISOString().split("T")[0],
+    dateTarget: toIsoDate(targetDate),
   });
 }

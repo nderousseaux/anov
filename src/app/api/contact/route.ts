@@ -1,3 +1,4 @@
+import { validateEmail } from "@/lib/utils/validate";
 import { NextRequest, NextResponse } from "next/server";
 import { sendContactNotification, sendContactConfirmation } from "@/lib/email";
 import { prisma } from "@/lib/prisma";
@@ -16,8 +17,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Validation basique de l'email
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
+    if (!validateEmail(email)) {
       return NextResponse.json(
         { error: "Adresse email invalide" },
         { status: 400 },

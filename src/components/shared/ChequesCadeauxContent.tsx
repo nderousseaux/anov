@@ -1,5 +1,6 @@
 "use client";
 
+import { validateEmail } from "@/lib/utils/validate";
 import { useState, useEffect, useRef, type FormEvent } from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
@@ -193,11 +194,10 @@ export function ChequesCadeauxContent({
     }
 
     // Validation de l'email
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!giftCard.recipient.trim()) {
       newErrors.recipient = "Veuillez entrer un email";
       isValid = false;
-    } else if (!emailRegex.test(giftCard.recipient)) {
+    } else if (!validateEmail(giftCard.recipient)) {
       newErrors.recipient = "Veuillez entrer un email valide";
       isValid = false;
     }

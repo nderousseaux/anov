@@ -141,3 +141,19 @@ export function formatReservationDate(date: Date | string): string {
   ];
   return `${days[dateObj.getDay()]} ${dateObj.getDate()} ${months[dateObj.getMonth()]}`;
 }
+
+/** Date ISO sans l'heure (`YYYY-MM-DD`, en UTC). */
+export function toIsoDate(date: Date): string {
+  return date.toISOString().split("T")[0];
+}
+
+/** « 15 janvier 2030 » ; chaîne vide si la date est absente. */
+export function formatExpiryDate(date: Date | null | undefined): string {
+  return date
+    ? date.toLocaleDateString("fr-FR", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+      })
+    : "";
+}

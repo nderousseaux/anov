@@ -1,3 +1,6 @@
+import { formatExpiryDate } from "@/lib/utils/date";
+import { validateEmail } from "@/lib/utils/validate";
+import { generateCode } from "@/lib/codes";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getAdminFromCookies } from "@/lib/auth";
@@ -79,15 +82,14 @@ export async function POST(req: NextRequest) {
   // Si email est fourni, on le valide
   let emailValue: string | null = null;
   if (recipientEmail && recipientEmail.trim() !== "") {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(recipientEmail)) {
+    if (!validateEmail(recipientEmail)) {
       return NextResponse.json({ error: "Email invalide" }, { status: 400 });
     }
     emailValue = recipientEmail;
   }
 
   // Générer un code unique pour le chèque cadeau (format manuel/admin)
-  const code = generateAdminGiftCardCode();
+  const code = generateCode("ANOV-M");
 
   // Calculer la date d'expiration (12 mois)
   const expiresAt = new Date();
@@ -127,13 +129,7 @@ export async function POST(req: NextRequest) {
         code: giftCard.code,
         amount: giftCard.amount,
         personalMessage: giftCard.personalMessage || undefined,
-        expiresAt: giftCard.expiresAt
-          ? giftCard.expiresAt.toLocaleDateString("fr-FR", {
-              day: "numeric",
-              month: "long",
-              year: "numeric",
-            })
-          : "",
+        expiresAt: formatExpiryDate(giftCard.expiresAt),
       });
       // Email sent (for monitoring)
     } catch {
@@ -142,23 +138,6 @@ export async function POST(req: NextRequest) {
   }
 
   return NextResponse.json(giftCard, { status: 201 });
-}
-
-/**
- * Génère un code unique pour le chèque cadeau
- * Format : ANOV-M-XXXX-XXXX (manuel/admin)
- */
-function generateAdminGiftCardCode(): string {
-  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // Sans O, 0, I, 1 pour éviter la confusion
-  const part1 = Array.from(
-    { length: 4 },
-    () => chars[Math.floor(Math.random() * chars.length)],
-  ).join("");
-  const part2 = Array.from(
-    { length: 4 },
-    () => chars[Math.floor(Math.random() * chars.length)],
-  ).join("");
-  return `ANOV-M-${part1}-${part2}`;
 }
 
 export async function PATCH(req: NextRequest) {

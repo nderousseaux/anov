@@ -1,3 +1,4 @@
+import { toIsoDate } from "@/lib/utils/date";
 import { prisma } from "../prisma";
 import type { Prisma } from "../../generated/prisma";
 import { buildConfigs, comboCapacity } from "./configs";
@@ -173,7 +174,7 @@ export async function findInfeasibleServices(
 
   const byService = new Map<string, typeof reservations>();
   for (const r of reservations) {
-    const key = `${r.date.toISOString().split("T")[0]} ${serviceOf(r.date)}`;
+    const key = `${toIsoDate(r.date)} ${serviceOf(r.date)}`;
     byService.set(key, [...(byService.get(key) ?? []), r]);
   }
 
@@ -346,7 +347,7 @@ export async function pinReservation(
   });
   if (!reservation) return { kind: "not_found" };
 
-  const dateStr = reservation.date.toISOString().split("T")[0];
+  const dateStr = toIsoDate(reservation.date);
   const service = serviceOf(reservation.date);
   await lockService(tx, dateStr, service);
 

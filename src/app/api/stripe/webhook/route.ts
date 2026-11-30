@@ -1,3 +1,4 @@
+import { toIsoDate, formatExpiryDate } from "@/lib/utils/date";
 import { NextRequest, NextResponse } from "next/server";
 import type Stripe from "stripe";
 import { stripe } from "@/lib/stripe";
@@ -12,9 +13,6 @@ import {
   sendProductOrderConfirmationEmail,
   sendReservationUnavailableEmail,
 } from "@/lib/email";
-
-// Désactiver le body parser de Next.js pour lire le corps brut (requis par Stripe)
-export const config = { api: { bodyParser: false } };
 
 export async function POST(req: NextRequest) {
   const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
@@ -119,13 +117,7 @@ async function handleGiftCardPayment(giftCardId: string, sessionId: string) {
           code: giftCard.code,
           amount: giftCard.amount,
           personalMessage: giftCard.personalMessage || undefined,
-          expiresAt: giftCard.expiresAt
-            ? giftCard.expiresAt.toLocaleDateString("fr-FR", {
-                day: "numeric",
-                month: "long",
-                year: "numeric",
-              })
-            : "",
+          expiresAt: formatExpiryDate(giftCard.expiresAt),
         });
         // Email sent (for monitoring)
       } else {
@@ -178,13 +170,7 @@ async function handleGourmetOfferPayment(
           offerName: gourmetOffer.offerName,
           offerDescription: gourmetOffer.offerDescription || undefined,
           personalMessage: gourmetOffer.personalMessage || undefined,
-          expiresAt: gourmetOffer.expiresAt
-            ? gourmetOffer.expiresAt.toLocaleDateString("fr-FR", {
-                day: "numeric",
-                month: "long",
-                year: "numeric",
-              })
-            : "",
+          expiresAt: formatExpiryDate(gourmetOffer.expiresAt),
         });
         // Email sent (for monitoring)
       } else {
@@ -326,7 +312,7 @@ async function confirmPaidReservation(
 
     if (!holdValid) {
       const stillFits = await lockAndCheckAvailability(tx, {
-        dateStr: existing.date.toISOString().split("T")[0],
+        dateStr: toIsoDate(existing.date),
         service: serviceOf(existing.date),
         size: existing.guests,
         excludeReservationId: existing.id,

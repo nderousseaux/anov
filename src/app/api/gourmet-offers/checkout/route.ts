@@ -1,3 +1,5 @@
+import { validateEmail } from "@/lib/utils/validate";
+import { generateCode } from "@/lib/codes";
 import { NextResponse } from "next/server";
 import { stripe } from "@/lib/stripe";
 import { prisma } from "@/lib/prisma";
@@ -61,13 +63,12 @@ export async function POST(req: Request) {
       );
     }
 
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(recipientEmail)) {
+    if (!validateEmail(recipientEmail)) {
       return NextResponse.json({ error: "Email invalide" }, { status: 400 });
     }
 
     // Générer un code unique pour l'offre gourmande
-    const code = generateGourmetOfferCode();
+    const code = generateCode("ANOV-OG");
 
     // Calculer la date d'expiration (12 mois)
     const expiresAt = new Date();
@@ -135,21 +136,4 @@ export async function POST(req: Request) {
       { status: 500 },
     );
   }
-}
-
-/**
- * Génère un code unique pour l'offre gourmande
- * Format : ANOV-OG-XXXX-XXXX (offre gourmande/client Stripe)
- */
-function generateGourmetOfferCode(): string {
-  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // Sans O, 0, I, 1 pour éviter la confusion
-  const part1 = Array.from(
-    { length: 4 },
-    () => chars[Math.floor(Math.random() * chars.length)],
-  ).join("");
-  const part2 = Array.from(
-    { length: 4 },
-    () => chars[Math.floor(Math.random() * chars.length)],
-  ).join("");
-  return `ANOV-OG-${part1}-${part2}`;
 }

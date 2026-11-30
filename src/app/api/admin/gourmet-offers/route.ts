@@ -1,3 +1,6 @@
+import { formatExpiryDate } from "@/lib/utils/date";
+import { validateEmail } from "@/lib/utils/validate";
+import { generateCode } from "@/lib/codes";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getAdminFromCookies } from "@/lib/auth";
@@ -75,15 +78,14 @@ export async function POST(req: NextRequest) {
   // recipientEmail est optionnel pour les créations admin
   let emailValue: string | null = null;
   if (recipientEmail && recipientEmail.trim() !== "") {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(recipientEmail)) {
+    if (!validateEmail(recipientEmail)) {
       return NextResponse.json({ error: "Email invalide" }, { status: 400 });
     }
     emailValue = recipientEmail;
   }
 
   // Générer un code unique pour l'offre gourmande (format manuel/admin)
-  const code = generateAdminGourmetOfferCode();
+  const code = generateCode("ANOV-OGM");
 
   // Calculer la date d'expiration (12 mois)
   const expiresAt = new Date();
@@ -125,13 +127,7 @@ export async function POST(req: NextRequest) {
         code: gourmetOffer.code,
         offerName: gourmetOffer.offerName,
         personalMessage: gourmetOffer.personalMessage || undefined,
-        expiresAt: gourmetOffer.expiresAt
-          ? gourmetOffer.expiresAt.toLocaleDateString("fr-FR", {
-              day: "numeric",
-              month: "long",
-              year: "numeric",
-            })
-          : "",
+        expiresAt: formatExpiryDate(gourmetOffer.expiresAt),
       });
       // Email sent (for monitoring)
     } catch {
@@ -140,23 +136,6 @@ export async function POST(req: NextRequest) {
   }
 
   return NextResponse.json(gourmetOffer, { status: 201 });
-}
-
-/**
- * Génère un code unique pour l'offre gourmande
- * Format : ANOV-OGM-XXXX-XXXX (manuel/admin)
- */
-function generateAdminGourmetOfferCode(): string {
-  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // Sans O, 0, I, 1 pour éviter la confusion
-  const part1 = Array.from(
-    { length: 4 },
-    () => chars[Math.floor(Math.random() * chars.length)],
-  ).join("");
-  const part2 = Array.from(
-    { length: 4 },
-    () => chars[Math.floor(Math.random() * chars.length)],
-  ).join("");
-  return `ANOV-OGM-${part1}-${part2}`;
 }
 
 export async function PATCH(req: NextRequest) {

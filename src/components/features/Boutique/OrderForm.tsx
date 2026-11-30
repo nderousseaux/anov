@@ -1,5 +1,6 @@
 "use client";
 
+import { validateEmail } from "@/lib/utils/validate";
 import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -132,7 +133,7 @@ export function OrderForm({ product, onClose }: OrderFormProps) {
     if (!formData.customerName.trim()) return false;
     if (
       !formData.customerEmail.trim() ||
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.customerEmail)
+      !validateEmail(formData.customerEmail)
     )
       return false;
     if (!formData.customerPhone.trim()) return false;

@@ -1,3 +1,4 @@
+import { toIsoDate } from "@/lib/utils/date";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getAdminFromCookies } from "@/lib/auth";
@@ -92,7 +93,7 @@ export async function PUT(req: NextRequest) {
       const h = String(r.date.getUTCHours()).padStart(2, "0");
       const m = String(r.date.getUTCMinutes()).padStart(2, "0");
       const slotStr = `${h}:${m}`;
-      const dateStr = r.date.toISOString().split("T")[0];
+      const dateStr = toIsoDate(r.date);
 
       if (removedDays.includes(dow) && !impactedByDay.includes(dateStr))
         impactedByDay.push(dateStr);

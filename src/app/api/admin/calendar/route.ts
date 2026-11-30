@@ -1,3 +1,4 @@
+import { toIsoDate } from "@/lib/utils/date";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getAdminFromCookies } from "@/lib/auth";
@@ -15,8 +16,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: "Non autorisé" }, { status: 401 });
 
   const url = new URL(req.url);
-  const fromStr =
-    url.searchParams.get("from") ?? new Date().toISOString().split("T")[0];
+  const fromStr = url.searchParams.get("from") ?? toIsoDate(new Date());
   const days = Math.min(parseInt(url.searchParams.get("days") ?? "28"), 56);
 
   // Global settings
@@ -44,9 +44,7 @@ export async function GET(req: NextRequest) {
   const overrides = await prisma.dayOverride.findMany({
     where: { date: { gte: fromDate, lt: toDate } },
   });
-  const overrideByDate = new Map(
-    overrides.map((o) => [o.date.toISOString().split("T")[0], o]),
-  );
+  const overrideByDate = new Map(overrides.map((o) => [toIsoDate(o.date), o]));
 
   const now = new Date();
 
@@ -75,7 +73,7 @@ export async function GET(req: NextRequest) {
 
   const resByDate: Record<string, { guests: number; count: number }> = {};
   for (const r of reservations) {
-    const d = r.date.toISOString().split("T")[0];
+    const d = toIsoDate(r.date);
     if (!resByDate[d]) resByDate[d] = { guests: 0, count: 0 };
     resByDate[d].guests += r.guests;
     resByDate[d].count += 1;
@@ -141,7 +139,7 @@ export async function GET(req: NextRequest) {
       const dayNum = Math.floor(slot / 2);
       const slotIndex = slot % 2; // 0 = lunch, 1 = dinner
       const date = new Date(dayNum * 24 * 60 * 60 * 1000); // midnight of that day
-      const dateStr = date.toISOString().split("T")[0];
+      const dateStr = toIsoDate(date);
       if (!eventsByDate[dateStr]) eventsByDate[dateStr] = [];
       // Mark which services this event covers for this date
       let existing = eventsByDate[dateStr].find((ev) => ev.id === e.id);
@@ -170,7 +168,7 @@ export async function GET(req: NextRequest) {
 
   for (let i = 0; i < days; i++) {
     const d = new Date(fromDate.getTime() + i * 86_400_000);
-    const dateStr = d.toISOString().split("T")[0];
+    const dateStr = toIsoDate(d);
     const dow = d.getUTCDay(); // 0=Sun, 1=Mon … 6=Sat
     const override = overrideByDate.get(dateStr) ?? null;
     const isGloballyOpen = globalOpeningDays.includes(dow);

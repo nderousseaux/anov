@@ -1,26 +1,5 @@
 import nodemailer, { Transporter } from "nodemailer";
 
-// Configuration du serveur SMTP
-// SMTP is configured via environment variables - logs handled externally if needed
-
-function createTransporter() {
-  if (!process.env.SMTP_HOST) {
-    return null;
-  }
-  return nodemailer.createTransport({
-    host: process.env.SMTP_HOST,
-    port: parseInt(process.env.SMTP_PORT || "587"),
-    secure: process.env.SMTP_SECURE === "true",
-    auth:
-      process.env.SMTP_USER && process.env.SMTP_PASSWORD
-        ? {
-            user: process.env.SMTP_USER,
-            pass: process.env.SMTP_PASSWORD,
-          }
-        : undefined,
-  });
-}
-
 // Générer un fichier .ics pour le calendrier
 export function generateICS({
   date,
@@ -130,12 +109,23 @@ END:VEVENT
 END:VCALENDAR`;
 }
 
-// Transporteur nodemailer (crée dynamiquement pour charger les variables d'environnement)
+// Transporteur nodemailer (créé à la demande pour charger les variables d'environnement)
 let transporter: Transporter | null = null;
 
 function getTransporter() {
-  if (!transporter) {
-    transporter = createTransporter();
+  if (!transporter && process.env.SMTP_HOST) {
+    transporter = nodemailer.createTransport({
+      host: process.env.SMTP_HOST,
+      port: parseInt(process.env.SMTP_PORT || "587"),
+      secure: process.env.SMTP_SECURE === "true",
+      auth:
+        process.env.SMTP_USER && process.env.SMTP_PASSWORD
+          ? {
+              user: process.env.SMTP_USER,
+              pass: process.env.SMTP_PASSWORD,
+            }
+          : undefined,
+    });
   }
   return transporter;
 }

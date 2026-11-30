@@ -10,6 +10,8 @@ export {
   isToday,
   getPreviousMonday,
   formatReservationDate,
+  toIsoDate,
+  formatExpiryDate,
 } from "./date";
 export {
   validateEmail,

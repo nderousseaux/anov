@@ -1,14 +1,14 @@
+import { toIsoDate } from "@/lib/utils/date";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { rejectUnauthorizedCron, dayRange } from "@/lib/cron";
 import { sendReminderEmail } from "@/lib/email";
 import { sendSmsReminder } from "@/lib/sms";
 
 // Protégé par un secret pour appels Vercel Cron
 export async function GET(req: NextRequest) {
-  const cronSecret = req.headers.get("x-cron-secret");
-  if (process.env.CRON_SECRET && cronSecret !== process.env.CRON_SECRET) {
-    return NextResponse.json({ error: "Non autorisé" }, { status: 401 });
-  }
+  const unauthorized = rejectUnauthorizedCron(req);
+  if (unauthorized) return unauthorized;
 
   // Récupérer la durée du repas et le nombre de jours avant la réservation
   const restaurantSettings = await prisma.restaurantSettings.findUnique({
@@ -21,15 +21,10 @@ export async function GET(req: NextRequest) {
 
   // On cherche les réservations à envoyer en rappel
   // Elles doivent être à J + daysBeforeReminder (par défaut 1 = demain)
-  const targetDate = new Date(now);
-  targetDate.setDate(targetDate.getDate() + daysBeforeReminder);
-
-  // Définir la plage horaire : de 00:00 à 23:59 du jour ciblé
-  const startOfDay = new Date(targetDate);
-  startOfDay.setHours(0, 0, 0, 0);
-
-  const endOfDay = new Date(targetDate);
-  endOfDay.setHours(23, 59, 59, 999);
+  const { targetDate, startOfDay, endOfDay } = dayRange(
+    daysBeforeReminder,
+    now,
+  );
 
   // Réservations pour le jour ciblé
   // Conditions :
@@ -135,6 +130,6 @@ export async function GET(req: NextRequest) {
   return NextResponse.json({
     emailsSent,
     smsSent,
-    dateTarget: targetDate.toISOString().split("T")[0],
+    dateTarget: toIsoDate(targetDate),
   });
 }

@@ -1,3 +1,4 @@
+import { toIsoDate } from "@/lib/utils/date";
 import { prisma } from "./prisma";
 import {
   groupSlotsByService,
@@ -185,7 +186,7 @@ export async function getMonthServiceAvailability(
 
   const overrideByDate = new Map<string, (typeof overrides)[0]>();
   for (const o of overrides) {
-    overrideByDate.set(o.date.toISOString().split("T")[0], o);
+    overrideByDate.set(toIsoDate(o.date), o);
   }
 
   // Groupes déjà présents, par "date service"
@@ -194,7 +195,7 @@ export async function getMonthServiceAvailability(
     { id: string; size: number; pinnedTableIds: number[] }[]
   >();
   for (const r of reservations) {
-    const key = `${r.date.toISOString().split("T")[0]} ${serviceOf(r.date)}`;
+    const key = `${toIsoDate(r.date)} ${serviceOf(r.date)}`;
     const list = groupsByService.get(key) ?? [];
     list.push({ id: r.id, size: r.guests, pinnedTableIds: r.pinnedTableIds });
     groupsByService.set(key, list);

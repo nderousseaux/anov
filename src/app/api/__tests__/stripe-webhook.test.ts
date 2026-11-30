@@ -8,9 +8,4 @@ describe("api/stripe/webhook", () => {
     const module = await import("../stripe/webhook/route");
     expect(module.POST).toBeDefined();
   });
-
-  it("has webhook config", async () => {
-    const module = await import("../stripe/webhook/route");
-    expect(module.config).toBeDefined();
-  });
 });

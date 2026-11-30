@@ -1,5 +1,6 @@
 "use client";
 
+import { validateEmail } from "@/lib/utils/validate";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
@@ -20,8 +21,6 @@ interface GourmetOfferFormProps {
   offer: GourmetOfferFormOffer;
   onClose: () => void;
 }
-
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function GourmetOfferForm({ offer, onClose }: GourmetOfferFormProps) {
   const { t } = useLanguage();
@@ -48,7 +47,7 @@ export function GourmetOfferForm({ offer, onClose }: GourmetOfferFormProps) {
     e.preventDefault();
     setError(null);
 
-    if (!recipientEmail.trim() || !EMAIL_REGEX.test(recipientEmail)) {
+    if (!recipientEmail.trim() || !validateEmail(recipientEmail)) {
       setError(f.errors.recipient);
       return;
     }

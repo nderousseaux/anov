@@ -4,10 +4,10 @@ import { validateEmail } from "@/lib/utils/validate";
 import { Suspense, useState, useEffect, useCallback } from "react";
 import { useSearchParams } from "next/navigation";
 import { AdminNav } from "@/components/admin/AdminNav";
-import { GiftCardStats } from "@/components/admin/GiftCardStats";
-import type { GiftCardStats as GiftCardStatsType } from "@/components/admin/types";
+import { OfferStats } from "@/components/admin/OfferStats";
+import type { OfferStats as OfferStatsType } from "@/components/admin/types";
 import { GiftCardCard } from "@/components/admin/GiftCardCard";
-import { GiftCardFilters } from "@/components/admin/GiftCardFilters";
+import { OfferFilters } from "@/components/admin/OfferFilters";
 import { RefreshCw, Plus, Mail, X } from "lucide-react";
 
 interface GiftCard {
@@ -68,7 +68,7 @@ function GiftCardListFallback() {
 
 function GiftCardPageContent() {
   const [giftCards, setGiftCards] = useState<GiftCard[]>([]);
-  const [stats, setStats] = useState<GiftCardStatsType>({
+  const [stats, setStats] = useState<OfferStatsType>({
     totalIssued: 0,
     totalAmount: 0,
     active: 0,
@@ -141,7 +141,7 @@ function GiftCardPageContent() {
       if (!statsResponse.ok)
         throw new Error("Erreur lors du chargement des statistiques");
 
-      const statsData: GiftCardStatsType = await statsResponse.json();
+      const statsData: OfferStatsType = await statsResponse.json();
       setStats(statsData);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Une erreur est survenue");
@@ -270,13 +270,6 @@ function GiftCardPageContent() {
   // La suppression de bons cadeaux est désactivée
   const handleDeleteGiftCard = () => {
     setError("La suppression de bons cadeaux n'est pas autorisée.");
-  };
-
-  const formatCurrency = (amount: number) => {
-    return new Intl.NumberFormat("fr-FR", {
-      style: "currency",
-      currency: "EUR",
-    }).format(amount);
   };
 
   const formatDateTime = (dateString: string | null) => {
@@ -441,12 +434,12 @@ function GiftCardPageContent() {
 
         {/* Statistics Cards */}
         <Suspense fallback={<StatsFallback />}>
-          <GiftCardStats stats={stats} />
+          <OfferStats stats={stats} />
         </Suspense>
 
         {/* Filters */}
         <div className="mb-6">
-          <GiftCardFilters filters={filters} setFilters={setFilters} />
+          <OfferFilters filters={filters} setFilters={setFilters} />
         </div>
 
         {/* Error Message */}
@@ -478,7 +471,6 @@ function GiftCardPageContent() {
                   <GiftCardCard
                     key={giftCard.id}
                     giftCard={giftCard}
-                    formatCurrency={formatCurrency}
                     formatDate={formatDateString}
                     formatDateTime={formatDateTime}
                     onValidate={handleValidateGiftCard}

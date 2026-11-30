@@ -2,7 +2,7 @@
 
 import { RefreshCw } from "lucide-react";
 
-interface GourmetOfferFiltersProps {
+interface OfferFiltersProps {
   filters: {
     status: string;
     code: string;
@@ -17,10 +17,7 @@ interface GourmetOfferFiltersProps {
   }) => void;
 }
 
-export function GourmetOfferFilters({
-  filters,
-  setFilters,
-}: GourmetOfferFiltersProps) {
+export function OfferFilters({ filters, setFilters }: OfferFiltersProps) {
   const handleChange = (field: "status" | "code" | "email", value: string) => {
     setFilters({ ...filters, [field]: value, page: 1 });
   };

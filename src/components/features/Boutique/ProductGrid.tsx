@@ -4,9 +4,7 @@ import { useEffect, useState } from "react";
 import { ProductCard } from "./ProductCard";
 import { Loader2, Filter } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
-import { BoutiqueSectionClientProduct } from "./BoutiqueSectionClient";
-
-type Product = BoutiqueSectionClientProduct;
+import type { Product } from "./types";
 
 interface ProductGridProps {
   products: Product[];

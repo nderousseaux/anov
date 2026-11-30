@@ -8,9 +8,7 @@ import { ShoppingBag, AlertCircle } from "lucide-react";
 
 import { useLanguage } from "@/context/LanguageContext";
 import { OrderForm } from "./OrderForm";
-import type { BoutiqueSectionClientProduct } from "./BoutiqueSectionClient";
-
-type Product = BoutiqueSectionClientProduct;
+import type { Product } from "./types";
 
 export function ProductCard({ product }: { product: Product }) {
   const { locale, t } = useLanguage();

@@ -1,10 +1,10 @@
 "use client";
 
 import { GourmetOfferCard } from "./GourmetOfferCard";
-import type { BoutiqueSectionClientGourmetOffer } from "./BoutiqueSectionClient";
+import type { GourmetOffer } from "./types";
 
 interface GourmetOfferGridProps {
-  offers: BoutiqueSectionClientGourmetOffer[];
+  offers: GourmetOffer[];
 }
 
 export function GourmetOfferGrid({ offers }: GourmetOfferGridProps) {

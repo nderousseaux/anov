@@ -1,10 +1,11 @@
-import { GourmetOfferStats as GourmetOfferStatsType } from "./types";
+import { formatEuro } from "@/lib/utils/format";
+import { OfferStats as OfferStatsType } from "./types";
 
-interface GourmetOfferStatsProps {
-  stats: GourmetOfferStatsType;
+interface OfferStatsProps {
+  stats: OfferStatsType;
 }
 
-export function GourmetOfferStats({ stats }: GourmetOfferStatsProps) {
+export function OfferStats({ stats }: OfferStatsProps) {
   const statsData = [
     {
       label: "Total émis",
@@ -14,7 +15,7 @@ export function GourmetOfferStats({ stats }: GourmetOfferStatsProps) {
     },
     {
       label: "Montant actif",
-      value: formatCurrency(stats.totalAmount),
+      value: formatEuro(stats.totalAmount),
       icon: "euro",
       color: "text-green-400",
     },
@@ -124,11 +125,4 @@ export function GourmetOfferStats({ stats }: GourmetOfferStatsProps) {
       ))}
     </div>
   );
-}
-
-function formatCurrency(amount: number) {
-  return new Intl.NumberFormat("fr-FR", {
-    style: "currency",
-    currency: "EUR",
-  }).format(amount);
 }

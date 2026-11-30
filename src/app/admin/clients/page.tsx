@@ -1,5 +1,6 @@
 "use client";
 
+import { formatDateTimeShort } from "@/lib/utils/format";
 import { useEffect, useState, useCallback, Suspense } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -38,16 +39,6 @@ interface CustomerListResponse {
   total: number;
   page: number;
   pageSize: number;
-}
-
-function formatDateTime(iso: string): string {
-  return new Date(iso).toLocaleString("fr-FR", {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
 }
 
 function ClientsContent() {
@@ -201,7 +192,8 @@ function ClientsContent() {
                   </Badge>
                 </div>
                 <p className="text-xs text-muted-foreground">
-                  Dernière activité : {formatDateTime(customer.lastEventAt)}
+                  Dernière activité :{" "}
+                  {formatDateTimeShort(customer.lastEventAt)}
                 </p>
               </Link>
             ))}

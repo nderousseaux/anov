@@ -1,5 +1,6 @@
 "use client";
 
+import { formatEuro } from "@/lib/utils/format";
 import { Check, Trash2, RotateCcw } from "lucide-react";
 
 function checkIsExpired(expiresAt: string | null): boolean {
@@ -21,7 +22,6 @@ interface GiftCardCardProps {
     transactionExpireAt: string | null;
     usedAt: string | null;
   };
-  formatCurrency: (amount: number) => string;
   formatDate: (dateString: string) => string;
   formatDateTime: (dateString: string | null) => string;
   onValidate: (id: string) => void;
@@ -31,7 +31,6 @@ interface GiftCardCardProps {
 
 export function GiftCardCard({
   giftCard,
-  formatCurrency,
   formatDate,
   formatDateTime,
   onValidate,
@@ -114,7 +113,7 @@ export function GiftCardCard({
         <div>
           <p className="text-sm text-muted-foreground">Montant</p>
           <p className="text-lg font-bold text-foreground">
-            {formatCurrency(giftCard.amount)}
+            {formatEuro(giftCard.amount)}
           </p>
         </div>
 

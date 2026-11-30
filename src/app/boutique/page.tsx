@@ -2,25 +2,22 @@ import { createReader } from "@keystatic/core/reader";
 import config from "@/keystatic.config";
 import { BoutiqueSectionClient } from "@/components/features/Boutique/BoutiqueSectionClient";
 
-// Réutiliser les types de BoutiqueSectionClient pour éviter les doublons
 import type {
-  BoutiqueSectionClientProduct,
-  BoutiqueSectionClientGourmetOffer,
-  BoutiqueSectionClientBoutiqueContent,
-} from "@/components/features/Boutique/BoutiqueSectionClient";
+  Product,
+  GourmetOffer,
+  BoutiqueContent,
+} from "@/components/features/Boutique/types";
 
 export default async function BoutiquePage() {
   const reader = createReader(process.cwd(), config);
   const boutiqueContent = await reader.singletons.boutique.read();
-  const content = (boutiqueContent ??
-    {}) as BoutiqueSectionClientBoutiqueContent;
+  const content = (boutiqueContent ?? {}) as BoutiqueContent;
 
   // Récupérer les produits depuis Keystatic
-  const products = (content.products || []) as BoutiqueSectionClientProduct[];
+  const products = (content.products || []) as Product[];
 
   // Récupérer les offres gourmandes depuis Keystatic
-  const gourmetOffers = (content.gourmetOffers ||
-    []) as BoutiqueSectionClientGourmetOffer[];
+  const gourmetOffers = (content.gourmetOffers || []) as GourmetOffer[];
 
   // Récupérer le contenu des chèques cadeaux pour la section
   const chequesCadeauxContent = await reader.singletons.chequesCadeaux.read();

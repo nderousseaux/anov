@@ -1,5 +1,6 @@
 "use client";
 
+import { formatEuro, formatDateTimeShort } from "@/lib/utils/format";
 import { useEffect, useState, useCallback, useMemo, use } from "react";
 import Link from "next/link";
 import { AdminNav } from "@/components/admin/AdminNav";
@@ -104,23 +105,6 @@ const STATUS_LABELS: Record<string, string> = {
   SHIPPED: "Envoyée",
   READY: "Prête",
 };
-
-function formatDateTime(iso: string): string {
-  return new Date(iso).toLocaleString("fr-FR", {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
-}
-
-function formatCurrency(amount: number): string {
-  return new Intl.NumberFormat("fr-FR", {
-    style: "currency",
-    currency: "EUR",
-  }).format(amount);
-}
 
 export default function ClientDetailPage({
   params,
@@ -346,7 +330,7 @@ function TimelineCard({ item }: { item: TimelineItem }) {
             </Badge>
           </div>
           <p className="text-xs text-muted-foreground">
-            {formatDateTime(r.date)}
+            {formatDateTimeShort(r.date)}
           </p>
           {r.specialRequest && (
             <p className="text-sm text-muted-foreground mt-2">
@@ -373,7 +357,7 @@ function TimelineCard({ item }: { item: TimelineItem }) {
             </Badge>
           </div>
           <p className="text-xs text-muted-foreground">
-            {formatDateTime(g.createdAt)} — {formatCurrency(g.amount)}
+            {formatDateTimeShort(g.createdAt)} — {formatEuro(g.amount)}
             {g.name ? ` — ${g.name}` : ""}
           </p>
           {g.personalMessage && (
@@ -401,7 +385,7 @@ function TimelineCard({ item }: { item: TimelineItem }) {
             </Badge>
           </div>
           <p className="text-xs text-muted-foreground">
-            {formatDateTime(o.createdAt)} — {o.offerName}
+            {formatDateTimeShort(o.createdAt)} — {o.offerName}
             {o.name ? ` — ${o.name}` : ""}
           </p>
           {o.personalMessage && (
@@ -429,8 +413,8 @@ function TimelineCard({ item }: { item: TimelineItem }) {
             </Badge>
           </div>
           <p className="text-xs text-muted-foreground">
-            {formatDateTime(o.createdAt)} — Qté: {o.quantity} (
-            {formatCurrency(o.totalPrice)})
+            {formatDateTimeShort(o.createdAt)} — Qté: {o.quantity} (
+            {formatEuro(o.totalPrice)})
           </p>
         </div>
       </div>
@@ -448,7 +432,7 @@ function TimelineCard({ item }: { item: TimelineItem }) {
           </span>
         </div>
         <p className="text-xs text-muted-foreground">
-          {formatDateTime(c.createdAt)}
+          {formatDateTimeShort(c.createdAt)}
         </p>
         <p className="text-sm text-muted-foreground mt-2 whitespace-pre-wrap">
           {c.message}

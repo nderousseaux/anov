@@ -1,5 +1,6 @@
 "use client";
 
+import { formatEuro } from "@/lib/utils/format";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
@@ -89,13 +90,6 @@ function getAvailableActions(
   return baseActions;
 }
 
-function formatCurrency(amount: number): string {
-  return new Intl.NumberFormat("fr-FR", {
-    style: "currency",
-    currency: "EUR",
-  }).format(amount);
-}
-
 export function OrderDetailContent({ order }: OrderDetailContentProps) {
   const router = useRouter();
   const [updating, setUpdating] = useState(false);
@@ -169,7 +163,7 @@ export function OrderDetailContent({ order }: OrderDetailContentProps) {
             </div>
             <div className="text-right">
               <p className="font-medium text-foreground">
-                {formatCurrency(order.totalPrice)}
+                {formatEuro(order.totalPrice)}
               </p>
               <p className="text-sm text-muted-foreground">
                 Qté: {order.quantity}

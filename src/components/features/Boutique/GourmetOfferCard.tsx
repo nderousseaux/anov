@@ -8,9 +8,7 @@ import { Gift } from "lucide-react";
 
 import { useLanguage } from "@/context/LanguageContext";
 import { GourmetOfferForm } from "./GourmetOfferForm";
-import type { BoutiqueSectionClientGourmetOffer } from "./BoutiqueSectionClient";
-
-type GourmetOffer = BoutiqueSectionClientGourmetOffer;
+import type { GourmetOffer } from "./types";
 
 export function GourmetOfferCard({ offer }: { offer: GourmetOffer }) {
   const { locale, t } = useLanguage();

@@ -1,5 +1,6 @@
 "use client";
 
+import { formatEuro, formatDateTimeShort } from "@/lib/utils/format";
 import { Suspense, useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -49,23 +50,6 @@ const STATUS_COLORS: Record<string, string> = {
   COMPLETED: "bg-green-500/10 text-green-500 border-green-500/20",
   CANCELLED: "bg-red-500/10 text-red-500 border-red-500/20",
 };
-
-function formatDateTime(iso: string): string {
-  return new Date(iso).toLocaleString("fr-FR", {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
-}
-
-function formatCurrency(amount: number): string {
-  return new Intl.NumberFormat("fr-FR", {
-    style: "currency",
-    currency: "EUR",
-  }).format(amount);
-}
 
 function OrdersContent() {
   const router = useRouter();
@@ -254,7 +238,7 @@ function OrdersContent() {
                         {order.quantity}
                       </td>
                       <td className="py-3 px-4 text-sm font-medium text-foreground">
-                        {formatCurrency(order.totalPrice)}
+                        {formatEuro(order.totalPrice)}
                       </td>
                       <td className="py-3 px-4">
                         <div className="text-sm text-foreground font-medium">
@@ -278,7 +262,7 @@ function OrdersContent() {
                         </span>
                       </td>
                       <td className="py-3 px-4 text-sm text-muted-foreground">
-                        {formatDateTime(order.createdAt)}
+                        {formatDateTimeShort(order.createdAt)}
                       </td>
                       <td className="py-3 px-4">
                         <Badge

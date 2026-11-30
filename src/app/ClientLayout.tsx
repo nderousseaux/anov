@@ -70,23 +70,27 @@ function ClientLayoutInner({
     };
   }, [showSplash]);
 
+  const toaster = (
+    <Toaster
+      position="top-right"
+      richColors
+      toastOptions={{
+        style: {
+          background: "var(--card)",
+          color: "var(--foreground)",
+          border: "1px solid var(--border)",
+        },
+      }}
+    />
+  );
+
   if (isAdmin) {
     return (
       <>
         <div className="min-h-screen bg-background text-foreground">
           {children}
         </div>
-        <Toaster
-          position="top-right"
-          richColors
-          toastOptions={{
-            style: {
-              background: "var(--card)",
-              color: "var(--foreground)",
-              border: "1px solid var(--border)",
-            },
-          }}
-        />
+        {toaster}
       </>
     );
   }
@@ -100,17 +104,7 @@ function ClientLayoutInner({
 
         <Footer content={footerContent} />
 
-        <Toaster
-          position="top-right"
-          richColors
-          toastOptions={{
-            style: {
-              background: "var(--card)",
-              color: "var(--foreground)",
-              border: "1px solid var(--border)",
-            },
-          }}
-        />
+        {toaster}
       </div>
 
       {showSplash && <SplashScreen isFading={isSplashFading} />}

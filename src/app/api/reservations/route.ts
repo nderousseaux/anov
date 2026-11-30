@@ -3,7 +3,6 @@ import { prisma } from "@/lib/prisma";
 import { stripe, DEPOSIT_PER_GUEST_CENTS } from "@/lib/stripe";
 import { HOLD_MINUTES, lockAndCheckAvailability } from "@/lib/seating/db";
 import { MAX_GROUP_SIZE, serviceOf } from "@/lib/seating";
-import { buildUrlWithEncodedData } from "@/lib/checkout-params";
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "http://localhost:3000";
 

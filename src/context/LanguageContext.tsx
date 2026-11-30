@@ -14,9 +14,7 @@ import {
   getLocaleFromString,
   type Translations,
 } from "@/lib/langs";
-import fr from "@/lib/translations/fr";
-import en from "@/lib/translations/en";
-import de from "@/lib/translations/de";
+import { fr, en, de } from "@/lib/translations";
 
 const translations: Record<Locale, Translations> = { fr, en, de } as const;
 

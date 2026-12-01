@@ -2,14 +2,19 @@ import { NextRequest, NextResponse } from "next/server";
 
 /**
  * Garde commune des routes cron : réponse 401 si `CRON_SECRET` est défini
- * et que l'en-tête `x-cron-secret` ne correspond pas, sinon `null`.
+ * et qu'aucun des deux en-têtes ne le fournit, sinon `null`.
+ * - `Authorization: Bearer <secret>` : envoyé par Vercel Cron
+ * - `x-cron-secret: <secret>` : scripts manuels (`pnpm cron:*`)
  */
 export function rejectUnauthorizedCron(req: NextRequest): NextResponse | null {
-  const cronSecret = req.headers.get("x-cron-secret");
-  if (process.env.CRON_SECRET && cronSecret !== process.env.CRON_SECRET) {
-    return NextResponse.json({ error: "Non autorisé" }, { status: 401 });
-  }
-  return null;
+  const secret = process.env.CRON_SECRET;
+  if (!secret) return null;
+
+  const bearer = req.headers.get("authorization");
+  const custom = req.headers.get("x-cron-secret");
+  if (bearer === `Bearer ${secret}` || custom === secret) return null;
+
+  return NextResponse.json({ error: "Non autorisé" }, { status: 401 });
 }
 
 /** Journée entière (heure locale) située `daysAhead` jours après `from`. */

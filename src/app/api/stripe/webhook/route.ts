@@ -14,6 +14,23 @@ import {
   sendReservationUnavailableEmail,
 } from "@/lib/email";
 
+/**
+ * Exécute un traitement de paiement. En cas d'échec : 500, pour que Stripe rejoue
+ * l'événement (les traitements sont idempotents).
+ */
+async function retryable(
+  label: string,
+  run: () => Promise<void>,
+): Promise<NextResponse | null> {
+  try {
+    await run();
+    return null;
+  } catch (err) {
+    console.error(`[WEBHOOK] Échec du traitement (${label}):`, err);
+    return NextResponse.json({ error: "Erreur serveur" }, { status: 500 });
+  }
+}
+
 export async function POST(req: NextRequest) {
   const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
   if (!webhookSecret) {
@@ -47,15 +64,24 @@ export async function POST(req: NextRequest) {
 
     // Gérer les chèques cadeaux
     if (meta.type === "gift_card" && meta.giftCardId) {
-      await handleGiftCardPayment(meta.giftCardId, session.id);
+      const failed = await retryable("chèque cadeau", () =>
+        handleGiftCardPayment(meta.giftCardId, session.id),
+      );
+      if (failed) return failed;
     }
     // Gérer les offres gourmandes
     else if (meta.type === "gourmet_offer" && meta.gourmetOfferId) {
-      await handleGourmetOfferPayment(meta.gourmetOfferId, session.id);
+      const failed = await retryable("offre gourmande", () =>
+        handleGourmetOfferPayment(meta.gourmetOfferId, session.id),
+      );
+      if (failed) return failed;
     }
     // Gérer les commandes produits
     else if (meta.type === "product_order" && meta.orderId) {
-      await handleProductOrderPayment(meta.orderId, session.id);
+      const failed = await retryable("commande", () =>
+        handleProductOrderPayment(meta.orderId, session.id),
+      );
+      if (failed) return failed;
     }
     // Gérer les réservations (supporte les deux formats)
     else if (
@@ -128,8 +154,9 @@ async function handleGiftCardPayment(giftCardId: string, sessionId: string) {
     }
 
     // Gift card activated (for monitoring)
-  } catch {
-    // Log error (for monitoring)
+  } catch (error) {
+    console.error("[WEBHOOK] Erreur dans handleGiftCardPayment:", error);
+    throw error;
   }
 }
 
@@ -181,8 +208,9 @@ async function handleGourmetOfferPayment(
     }
 
     // Gourmet offer activated (for monitoring)
-  } catch {
-    // Log error (for monitoring)
+  } catch (error) {
+    console.error("[WEBHOOK] Erreur dans handleGourmetOfferPayment:", error);
+    throw error;
   }
 }
 
@@ -433,5 +461,6 @@ async function handleProductOrderPayment(orderId: string, sessionId: string) {
     // Product order confirmed (for monitoring)
   } catch (error) {
     console.error("[WEBHOOK] Erreur dans handleProductOrderPayment:", error);
+    throw error;
   }
 }

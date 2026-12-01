@@ -96,7 +96,7 @@ describe("webhook Stripe : paiements non-réservation", () => {
       expect(sendGiftCardEmail).not.toHaveBeenCalled();
     });
 
-    it("répond 200 même si la base ou l'email échouent (pas de rejeu Stripe)", async () => {
+    it("répond 200 si seul l'email échoue, 500 si la base échoue (rejeu Stripe)", async () => {
       vi.mocked(prisma.giftCard.findUnique).mockResolvedValue(
         giftCard as never,
       );
@@ -108,7 +108,7 @@ describe("webhook Stripe : paiements non-réservation", () => {
       vi.mocked(prisma.giftCard.update).mockRejectedValueOnce(new Error("db"));
       expect(
         (await sendEvent({ type: "gift_card", giftCardId: "g1" })).status,
-      ).toBe(200);
+      ).toBe(500);
     });
 
     it("n'envoie pas d'email sans destinataire", async () => {
@@ -162,7 +162,7 @@ describe("webhook Stripe : paiements non-réservation", () => {
       });
     });
 
-    it("ne fait rien si l'offre est introuvable, et avale les erreurs", async () => {
+    it("ne fait rien si l'offre est introuvable, et renvoie 500 si la base échoue", async () => {
       vi.mocked(prisma.gourmetOffer.findUnique).mockResolvedValue(null);
       await sendEvent({ type: "gourmet_offer", gourmetOfferId: "x" });
       expect(prisma.gourmetOffer.update).not.toHaveBeenCalled();
@@ -174,7 +174,7 @@ describe("webhook Stripe : paiements non-réservation", () => {
         type: "gourmet_offer",
         gourmetOfferId: "o1",
       });
-      expect(res.status).toBe(200);
+      expect(res.status).toBe(500);
     });
   });
 
@@ -217,7 +217,7 @@ describe("webhook Stripe : paiements non-réservation", () => {
       });
     });
 
-    it("ne fait rien si la commande est introuvable et avale les erreurs d'email", async () => {
+    it("ne fait rien si introuvable, avale les erreurs d'email, renvoie 500 si la base échoue", async () => {
       vi.mocked(prisma.productOrder.findUnique).mockResolvedValue(null);
       await sendEvent({ type: "product_order", orderId: "x" });
       expect(prisma.productOrder.update).not.toHaveBeenCalled();

@@ -8,6 +8,7 @@ import { ShoppingBag, AlertCircle } from "lucide-react";
 
 import { useLanguage } from "@/context/LanguageContext";
 import { OrderForm } from "./OrderForm";
+import { FALLBACK_PRODUCT_IMAGE } from "./constants";
 import type { Product } from "./types";
 
 export function ProductCard({ product }: { product: Product }) {
@@ -58,7 +59,7 @@ export function ProductCard({ product }: { product: Product }) {
       <Card className="bg-card border border-border rounded-lg overflow-hidden hover:shadow-lg transition-shadow duration-300 flex flex-col h-full">
         <div className="aspect-video overflow-hidden bg-muted relative group flex-shrink-0">
           <Image
-            src={product.image || "/assets/placeholder-product.jpg"}
+            src={product.image || FALLBACK_PRODUCT_IMAGE}
             alt={alt}
             fill
             className="object-cover transition-transform duration-500 group-hover:scale-110"
@@ -128,7 +129,7 @@ export function ProductCard({ product }: { product: Product }) {
             price: product.price ?? 0,
             maxOrder: product.maxOrder ?? 0,
             isDeliverable: product.isDeliverable,
-            image: product.image ?? "/assets/placeholder-product.jpg",
+            image: product.image ?? FALLBACK_PRODUCT_IMAGE,
           }}
           onClose={() => setIsOrderOpen(false)}
         />

@@ -8,6 +8,7 @@ import { Gift } from "lucide-react";
 
 import { useLanguage } from "@/context/LanguageContext";
 import { GourmetOfferForm } from "./GourmetOfferForm";
+import { FALLBACK_PRODUCT_IMAGE } from "./constants";
 import type { GourmetOffer } from "./types";
 
 export function GourmetOfferCard({ offer }: { offer: GourmetOffer }) {
@@ -33,7 +34,7 @@ export function GourmetOfferCard({ offer }: { offer: GourmetOffer }) {
       <Card className="bg-card border border-border rounded-lg overflow-hidden hover:shadow-lg transition-shadow duration-300 flex flex-col h-full">
         <div className="aspect-video overflow-hidden bg-muted relative group flex-shrink-0">
           <Image
-            src={offer.image || "/assets/placeholder-product.jpg"}
+            src={offer.image || FALLBACK_PRODUCT_IMAGE}
             alt={alt}
             fill
             className="object-cover transition-transform duration-500 group-hover:scale-110"
@@ -74,7 +75,7 @@ export function GourmetOfferCard({ offer }: { offer: GourmetOffer }) {
             id: offerId,
             title,
             price: offer.price ?? 0,
-            image: offer.image ?? "/assets/placeholder-product.jpg",
+            image: offer.image ?? FALLBACK_PRODUCT_IMAGE,
           }}
           onClose={() => setIsFormOpen(false)}
         />

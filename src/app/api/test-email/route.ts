@@ -1,8 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { sendConfirmationEmail } from "@/lib/email";
 import { prisma } from "@/lib/prisma";
+import { getAdminFromCookies } from "@/lib/auth";
 
 export async function POST(req: NextRequest) {
+  const admin = await getAdminFromCookies();
+  if (!admin)
+    return NextResponse.json({ error: "Non autorisé" }, { status: 401 });
+
   try {
     const body = await req.json();
     const { email, name, date, time, guests, durationMinutes } = body;

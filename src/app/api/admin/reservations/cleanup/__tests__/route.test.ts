@@ -2,6 +2,10 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { NextRequest } from "next/server";
 import { prisma } from "@/lib/prisma";
 
+vi.mock("@/lib/auth", () => ({
+  getAdminFromCookies: vi.fn().mockResolvedValue({ id: 1 }),
+}));
+
 vi.mock("@/lib/prisma", () => ({
   prisma: {
     reservation: {
@@ -76,5 +80,24 @@ describe("Admin Reservations Cleanup API", () => {
         },
       });
     });
+  });
+});
+
+describe("Admin Reservations Cleanup API : authentification", () => {
+  it("renvoie 401 sans session admin et n'annule rien", async () => {
+    const { getAdminFromCookies } = await import("@/lib/auth");
+    vi.mocked(getAdminFromCookies).mockResolvedValueOnce(null);
+    const { prisma } = await import("@/lib/prisma");
+    vi.mocked(prisma.reservation.updateMany).mockClear();
+
+    const { DELETE } = await import("../route");
+    const res = await DELETE(
+      new NextRequest("http://localhost:3000/api/admin/reservations/cleanup", {
+        method: "DELETE",
+      }),
+    );
+
+    expect(res.status).toBe(401);
+    expect(prisma.reservation.updateMany).not.toHaveBeenCalled();
   });
 });

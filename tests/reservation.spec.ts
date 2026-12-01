@@ -120,10 +120,20 @@ test.afterEach(async () => {
 
   // Annuler toutes les réservations créées pendant le test
   try {
+    const login = await fetch("http://localhost:3000/api/admin/auth", {
+      method: "POST",
+      body: JSON.stringify({
+        username: process.env.ADMIN_LOGIN || process.env.ADMIN_USER,
+        password: process.env.ADMIN_PASSWD || process.env.ADMIN_PASSWORD,
+      }),
+    });
     const response = await fetch(
       "http://localhost:3000/api/admin/reservations/cleanup",
       {
         method: "DELETE",
+        headers: {
+          cookie: login.headers.get("set-cookie")?.split(";")[0] ?? "",
+        },
       },
     );
     if (!response.ok) {

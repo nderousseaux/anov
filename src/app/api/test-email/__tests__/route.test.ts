@@ -8,6 +8,10 @@ vi.mock("@/lib/email", () => ({
   sendConfirmationEmail: vi.fn(),
 }));
 
+vi.mock("@/lib/auth", () => ({
+  getAdminFromCookies: vi.fn().mockResolvedValue({ id: 1 }),
+}));
+
 vi.mock("@/lib/prisma", () => ({
   prisma: {
     restaurantSettings: {
@@ -256,5 +260,30 @@ describe("Test Email API", () => {
       const data = await res.json();
       expect(data.error).toBe("Erreur serveur");
     });
+  });
+});
+
+describe("Test Email API : authentification", () => {
+  it("renvoie 401 sans session admin et n'envoie rien", async () => {
+    const { getAdminFromCookies } = await import("@/lib/auth");
+    vi.mocked(getAdminFromCookies).mockResolvedValueOnce(null);
+    vi.mocked(sendConfirmationEmail).mockClear();
+
+    const { POST } = await import("../route");
+    const res = await POST(
+      new NextRequest("http://localhost:3000/api/test-email", {
+        method: "POST",
+        body: JSON.stringify({
+          email: "a@b.fr",
+          name: "A",
+          date: "d",
+          time: "t",
+          guests: 2,
+        }),
+      }),
+    );
+
+    expect(res.status).toBe(401);
+    expect(sendConfirmationEmail).not.toHaveBeenCalled();
   });
 });

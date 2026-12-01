@@ -30,164 +30,23 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-// ── Types ─────────────────────────────────────────────────────────────────────
-type ReservationStatus =
-  "PENDING_PAYMENT" | "CONFIRMED" | "CANCELLED" | "COMPLETED";
-
-interface ReservationRow {
-  id: string;
-  name: string;
-  email: string;
-  phone: string;
-  date: string;
-  guests: number;
-  status: ReservationStatus;
-  specialRequest: string | null;
-  wantsSmsReminder: boolean;
-  depositPaidCents: number | null;
-  transactionExpireAt: string | null;
-  createdAt: string;
-}
-
-interface ApiResponse {
-  data: ReservationRow[];
-  total: number;
-  page: number;
-  pageSize: number;
-}
-
-interface RestaurantSettings {
-  mealDuration: number;
-  openingDays: number[];
-  openingSlots: string[];
-  depositPerGuestCents: number;
-  daysBeforeReminder: number;
-}
-
-interface EventInfo {
-  id: string;
-  title: string;
-  description: string;
-  startDate: string;
-  endDate: string;
-  startService: string | null;
-  endService: string | null;
-}
-
-interface DayInfo {
-  date: string;
-  dayOfWeek: number;
-  isGloballyOpen: boolean;
-  hasOverride: boolean;
-  override: { closed: boolean; openingSlots: string[] | null } | null;
-  effectiveOpen: boolean;
-  effectiveSlots: string[];
-  mealDuration: number;
-  lunchOpen: string | null;
-  lunchClose: string | null;
-  dinnerOpen: string | null;
-  dinnerClose: string | null;
-  totalCapacity: number;
-  reservedGuests: number;
-  reservationCount: number;
-  events: EventInfo[];
-}
-
-// ── Constants ─────────────────────────────────────────────────────────────────
-const ALL_SLOTS: Record<string, string[]> = {
-  Déjeuner: [
-    "11:00",
-    "11:30",
-    "12:00",
-    "12:30",
-    "13:00",
-    "13:30",
-    "14:00",
-    "14:30",
-  ],
-  Dîner: [
-    "18:00",
-    "18:30",
-    "19:00",
-    "19:30",
-    "20:00",
-    "20:30",
-    "21:00",
-    "21:30",
-    "22:00",
-    "22:30",
-  ],
-};
-
-const WEEK_ORDER = [1, 2, 3, 4, 5, 6, 0];
-const DAYS_SHORT: Record<number, string> = {
-  0: "Dim",
-  1: "Lun",
-  2: "Mar",
-  3: "Mer",
-  4: "Jeu",
-  5: "Ven",
-  6: "Sam",
-};
-const DAYS_FULL: Record<number, string> = {
-  0: "Dimanche",
-  1: "Lundi",
-  2: "Mardi",
-  3: "Mercredi",
-  4: "Jeudi",
-  5: "Vendredi",
-  6: "Samedi",
-};
-const MONTHS_ABBR = [
-  "janv",
-  "févr",
-  "mars",
-  "avr",
-  "mai",
-  "juin",
-  "juil",
-  "août",
-  "sept",
-  "oct",
-  "nov",
-  "déc",
-];
-const MONTHS_FULL = [
-  "janvier",
-  "février",
-  "mars",
-  "avril",
-  "mai",
-  "juin",
-  "juillet",
-  "août",
-  "septembre",
-  "octobre",
-  "novembre",
-  "décembre",
-];
-
-// ── Helpers ───────────────────────────────────────────────────────────────────
-function formatCardDate(dateStr: string): string {
-  const d = new Date(dateStr + "T00:00:00.000Z");
-  return `${d.getUTCDate()} ${MONTHS_ABBR[d.getUTCMonth()]}`;
-}
-
-function formatFullDate(dateStr: string): string {
-  const d = new Date(dateStr + "T00:00:00.000Z");
-  return `${DAYS_FULL[d.getUTCDay()]} ${d.getUTCDate()} ${MONTHS_FULL[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
-}
-
-function isToday(dateStr: string): boolean {
-  return dateStr === toIsoDate(new Date());
-}
-
-function isPast(dateStr: string): boolean {
-  const d = new Date(dateStr + "T00:00:00.000Z");
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  return d < today;
-}
+import type {
+  ReservationRow,
+  ApiResponse,
+  RestaurantSettings,
+  EventInfo,
+  DayInfo,
+} from "./types";
+import {
+  ALL_SLOTS,
+  WEEK_ORDER,
+  DAYS_SHORT,
+  MONTHS_FULL,
+  formatCardDate,
+  formatFullDate,
+  isToday,
+  isPast,
+} from "./helpers";
 
 // ── Page ──────────────────────────────────────────────────────────────────────
 export default function AdminReservationsPage() {

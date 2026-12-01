@@ -189,7 +189,7 @@ export async function sendConfirmationEmail({
       <div style="font-family:Georgia,serif;max-width:600px;margin:auto;color:#1a1a1a;">
         <h1 style="font-size:28px;color:#e3cb6b;margin-bottom:8px;">l'Anøv</h1>
         <h2 style="font-size:20px;font-weight:normal;">Votre réservation est confirmée</h2>
-        <p>Bonjour ${name},</p>
+        <p>Bonjour ${escapeHtml(name)},</p>
         <p>Nous avons bien enregistré votre réservation :</p>
         <table style="border-collapse:collapse;width:100%;margin:16px 0;">
           <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Date</td><td style="padding:8px;border-bottom:1px solid #eee;">${date}</td></tr>
@@ -262,7 +262,7 @@ export async function sendReminderEmail({
       <div style="font-family:Georgia,serif;max-width:600px;margin:auto;color:#1a1a1a;">
         <h1 style="font-size:28px;color:#e3cb6b;margin-bottom:8px;">l'Anøv</h1>
         <h2 style="font-size:20px;font-weight:normal;">Rappel de votre réservation</h2>
-        <p>Bonjour ${name},</p>
+        <p>Bonjour ${escapeHtml(name)},</p>
         <p>Nous vous rappelons votre prochaine réservation :</p>
         <table style="border-collapse:collapse;width:100%;margin:16px 0;">
           <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Date</td><td style="padding:8px;border-bottom:1px solid #eee;">${date}</td></tr>
@@ -312,7 +312,7 @@ export async function sendCancellationEmail({
       <div style="font-family:Georgia,serif;max-width:600px;margin:auto;color:#1a1a1a;">
         <h1 style="font-size:28px;color:#e3cb6b;margin-bottom:8px;">l'Anøv</h1>
         <h2 style="font-size:20px;font-weight:normal;">Réservation annulée</h2>
-        <p>Bonjour ${name},</p>
+        <p>Bonjour ${escapeHtml(name)},</p>
         <p>Votre réservation du <strong>${date} à ${time}</strong> a bien été annulée.</p>
         <p>Pour toute information, appelez-nous au <a href="tel:${RESTAURANT_PHONE}" style="color:#e3cb6b;">${RESTAURANT_PHONE}</a>.</p>
         <hr style="border:none;border-top:1px solid #eee;margin:24px 0;"/>
@@ -419,11 +419,11 @@ export async function sendProductOrderConfirmationEmail({
       <div style="font-family:Georgia,serif;max-width:600px;margin:auto;color:#1a1a1a;">
         <h1 style="font-size:28px;color:#e3cb6b;margin-bottom:8px;">l'Anøv</h1>
         <h2 style="font-size:20px;font-weight:normal;">Votre commande est confirmée</h2>
-        <p>Bonjour ${name},</p>
+        <p>Bonjour ${escapeHtml(name)},</p>
         <p>Nous avons bien enregistré votre commande :</p>
         <table style="border-collapse:collapse;width:100%;margin:16px 0;">
-          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Référence</td><td style="padding:8px;border-bottom:1px solid #eee;">${orderCode}</td></tr>
-          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Article</td><td style="padding:8px;border-bottom:1px solid #eee;">${productName}</td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Référence</td><td style="padding:8px;border-bottom:1px solid #eee;">${escapeHtml(orderCode)}</td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Article</td><td style="padding:8px;border-bottom:1px solid #eee;">${escapeHtml(productName)}</td></tr>
           <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Quantité</td><td style="padding:8px;border-bottom:1px solid #eee;">${quantity}</td></tr>
           <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Montant</td><td style="padding:8px;border-bottom:1px solid #eee;">${amount}€</td></tr>
           <tr><td style="padding:8px;font-weight:bold;">Méthode</td><td style="padding:8px;">${deliveryMethodLabel}</td></tr>
@@ -468,15 +468,15 @@ export async function sendContactNotification({
         <h1 style="font-size:28px;color:#e3cb6b;margin-bottom:8px;">l'Anøv</h1>
         <h2 style="font-size:20px;font-weight:normal;">Nouveau message de contact</h2>
         <table style="border-collapse:collapse;width:100%;margin:16px 0;">
-          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Nom</td><td style="padding:8px;border-bottom:1px solid #eee;">${name}</td></tr>
-          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Email</td><td style="padding:8px;border-bottom:1px solid #eee;">${email}</td></tr>
-          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Sujet</td><td style="padding:8px;border-bottom:1px solid #eee;">${subject}</td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Nom</td><td style="padding:8px;border-bottom:1px solid #eee;">${escapeHtml(name)}</td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Email</td><td style="padding:8px;border-bottom:1px solid #eee;">${escapeHtml(email)}</td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Sujet</td><td style="padding:8px;border-bottom:1px solid #eee;">${escapeHtml(subject)}</td></tr>
         </table>
         <div style="padding:16px;background:#f5f5f5;border-left:4px solid #e3cb6b;margin:16px 0;">
-          <p style="margin:0;white-space:pre-wrap;">${message}</p>
+          <p style="margin:0;white-space:pre-wrap;">${escapeHtml(message)}</p>
         </div>
         <hr style="border:none;border-top:1px solid #eee;margin:24px 0;"/>
-        <p style="color:#888;font-size:13px;">Pour répondre, utilisez l'adresse : ${email}</p>
+        <p style="color:#888;font-size:13px;">Pour répondre, utilisez l'adresse : ${escapeHtml(email)}</p>
       </div>
     `,
   });
@@ -503,7 +503,7 @@ export async function sendContactConfirmation({
       <div style="font-family:Georgia,serif;max-width:600px;margin:auto;color:#1a1a1a;">
         <h1 style="font-size:28px;color:#e3cb6b;margin-bottom:8px;">l'Anøv</h1>
         <h2 style="font-size:20px;font-weight:normal;">Nous avons bien reçu votre message</h2>
-        <p>Bonjour ${name},</p>
+        <p>Bonjour ${escapeHtml(name)},</p>
         <p>Merci de nous avoir contactés. Nous avons bien reçu votre message et nous vous répondrons dans les plus brefs délais.</p>
         <p>À très bientôt !</p>
         <hr style="border:none;border-top:1px solid #eee;margin:24px 0;"/>
@@ -558,11 +558,11 @@ export async function sendProductOrderReadyEmail({
       <div style="font-family:Georgia,serif;max-width:600px;margin:auto;color:#1a1a1a;">
         <h1 style="font-size:28px;color:#e3cb6b;margin-bottom:8px;">l'Anøv</h1>
         <h2 style="font-size:20px;font-weight:normal;">${title}</h2>
-        <p>Bonjour ${name},</p>
+        <p>Bonjour ${escapeHtml(name)},</p>
         <p>${details}</p>
         <table style="border-collapse:collapse;width:100%;margin:16px 0;">
-          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Référence</td><td style="padding:8px;border-bottom:1px solid #eee;">${orderCode}</td></tr>
-          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Article</td><td style="padding:8px;border-bottom:1px solid #eee;">${productName}</td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Référence</td><td style="padding:8px;border-bottom:1px solid #eee;">${escapeHtml(orderCode)}</td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Article</td><td style="padding:8px;border-bottom:1px solid #eee;">${escapeHtml(productName)}</td></tr>
           <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Quantité</td><td style="padding:8px;border-bottom:1px solid #eee;">${quantity}</td></tr>
           <tr><td style="padding:8px;font-weight:bold;">Montant</td><td style="padding:8px;">${amount}€</td></tr>
         </table>
@@ -626,11 +626,11 @@ export async function sendProductOrderCancelledEmail({
       <div style="font-family:Georgia,serif;max-width:600px;margin:auto;color:#1a1a1a;">
         <h1 style="font-size:28px;color:#e3cb6b;margin-bottom:8px;">l'Anøv</h1>
         <h2 style="font-size:20px;font-weight:normal;">${title}</h2>
-        <p>Bonjour ${name},</p>
+        <p>Bonjour ${escapeHtml(name)},</p>
         <p>${details}</p>
         <table style="border-collapse:collapse;width:100%;margin:16px 0;">
-          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Référence</td><td style="padding:8px;border-bottom:1px solid #eee;">${orderCode}</td></tr>
-          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Article</td><td style="padding:8px;border-bottom:1px solid #eee;">${productName}</td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Référence</td><td style="padding:8px;border-bottom:1px solid #eee;">${escapeHtml(orderCode)}</td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Article</td><td style="padding:8px;border-bottom:1px solid #eee;">${escapeHtml(productName)}</td></tr>
           <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Quantité</td><td style="padding:8px;border-bottom:1px solid #eee;">${quantity}</td></tr>
           <tr><td style="padding:8px;font-weight:bold;">Montant</td><td style="padding:8px;">${amount}€</td></tr>
         </table>
@@ -725,7 +725,7 @@ export async function sendGiftCardEmail({
           personalMessage
             ? `
           <div style="padding:16px;background:#f5f5f5;border-left:4px solid #e3cb6b;margin:16px 0;">
-            <p style="margin:0;white-space:pre-wrap;font-style:italic;">${personalMessage}</p>
+            <p style="margin:0;white-space:pre-wrap;font-style:italic;">${escapeHtml(personalMessage)}</p>
           </div>
         `
             : ""
@@ -783,7 +783,7 @@ export async function sendGourmetOfferExpirationReminder({
         <p>Cette offre gourmande arrive à expiration sous peu :</p>
         <div style="background:#f8f4e8;padding:24px;border-radius:8px;margin:24px 0;text-align:center;">
           <p style="font-size:14px;color:#888;margin:0 0 8px 0;">Offre gourmande</p>
-          <p style="font-size:28px;color:#e3cb6b;font-weight:bold;margin:0 0 16px 0;">${offerName}</p>
+          <p style="font-size:28px;color:#e3cb6b;font-weight:bold;margin:0 0 16px 0;">${escapeHtml(offerName)}</p>
           <p style="font-size:14px;color:#888;margin:0 0 8px 0;">Code de l'offre</p>
           <p style="font-size:24px;color:#1a1a1a;font-weight:bold;letter-spacing:2px;margin:0;font-family:monospace;">${code}</p>
         </div>
@@ -835,7 +835,7 @@ export async function sendGourmetOfferEmail({
           personalMessage
             ? `
           <div style="padding:16px;background:#f5f5f5;border-left:4px solid #e3cb6b;margin:16px 0;">
-            <p style="margin:0;white-space:pre-wrap;font-style:italic;">${personalMessage}</p>
+            <p style="margin:0;white-space:pre-wrap;font-style:italic;">${escapeHtml(personalMessage)}</p>
           </div>
         `
             : ""
@@ -843,10 +843,10 @@ export async function sendGourmetOfferEmail({
         <p>Félicitations ! Vous avez reçu une offre gourmande pour une expérience culinaire signature chez l'Anøv.</p>
         <div style="background:#f8f4e8;padding:24px;border-radius:8px;margin:24px 0;text-align:center;">
           <p style="font-size:14px;color:#888;margin:0 0 8px 0;">Offre gourmande</p>
-          <p style="font-size:28px;color:#e3cb6b;font-weight:bold;margin:0 0 8px 0;">${offerName}</p>
+          <p style="font-size:28px;color:#e3cb6b;font-weight:bold;margin:0 0 8px 0;">${escapeHtml(offerName)}</p>
           ${
             offerDescription
-              ? `<p style="font-size:14px;color:#555;margin:0 0 16px 0;">${offerDescription}</p>`
+              ? `<p style="font-size:14px;color:#555;margin:0 0 16px 0;">${escapeHtml(offerDescription)}</p>`
               : ""
           }
           <p style="font-size:14px;color:#888;margin:0 0 8px 0;">Code de l'offre</p>

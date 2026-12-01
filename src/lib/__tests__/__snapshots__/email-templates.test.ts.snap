@@ -8,7 +8,7 @@ exports[`gabarits d'emails (snapshots) > cancellation 1`] = `
       <div style="font-family:Georgia,serif;max-width:600px;margin:auto;color:#1a1a1a;">
         <h1 style="font-size:28px;color:#e3cb6b;margin-bottom:8px;">l'Anøv</h1>
         <h2 style="font-size:20px;font-weight:normal;">Réservation annulée</h2>
-        <p>Bonjour Jean <Dupont>,</p>
+        <p>Bonjour Jean &lt;Dupont&gt;,</p>
         <p>Votre réservation du <strong>mardi 3 novembre à 19:30</strong> a bien été annulée.</p>
         <p>Pour toute information, appelez-nous au <a href="tel:+33 1 45 67 89 00" style="color:#e3cb6b;">+33 1 45 67 89 00</a>.</p>
         <hr style="border:none;border-top:1px solid #eee;margin:24px 0;"/>
@@ -134,11 +134,11 @@ exports[`gabarits d'emails (snapshots) > commande annulée non remboursée 1`] =
       <div style="font-family:Georgia,serif;max-width:600px;margin:auto;color:#1a1a1a;">
         <h1 style="font-size:28px;color:#e3cb6b;margin-bottom:8px;">l'Anøv</h1>
         <h2 style="font-size:20px;font-weight:normal;">Commande annulée</h2>
-        <p>Bonjour Jean <Dupont>,</p>
+        <p>Bonjour Jean &lt;Dupont&gt;,</p>
         <p>Votre commande a été annulée.</p>
         <table style="border-collapse:collapse;width:100%;margin:16px 0;">
           <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Référence</td><td style="padding:8px;border-bottom:1px solid #eee;">ANOV-C-1</td></tr>
-          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Article</td><td style="padding:8px;border-bottom:1px solid #eee;">Thé & Infusions</td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Article</td><td style="padding:8px;border-bottom:1px solid #eee;">Thé &amp; Infusions</td></tr>
           <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Quantité</td><td style="padding:8px;border-bottom:1px solid #eee;">2</td></tr>
           <tr><td style="padding:8px;font-weight:bold;">Montant</td><td style="padding:8px;">24.5€</td></tr>
         </table>
@@ -160,11 +160,11 @@ exports[`gabarits d'emails (snapshots) > commande annulée remboursée 1`] = `
       <div style="font-family:Georgia,serif;max-width:600px;margin:auto;color:#1a1a1a;">
         <h1 style="font-size:28px;color:#e3cb6b;margin-bottom:8px;">l'Anøv</h1>
         <h2 style="font-size:20px;font-weight:normal;">Commande annulée et remboursée</h2>
-        <p>Bonjour Jean <Dupont>,</p>
+        <p>Bonjour Jean &lt;Dupont&gt;,</p>
         <p>Votre commande a été annulée et remboursée. Le montant de <strong>24.5€</strong> vous sera recrédité sous quelques jours ouvrés.</p>
         <table style="border-collapse:collapse;width:100%;margin:16px 0;">
           <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Référence</td><td style="padding:8px;border-bottom:1px solid #eee;">ANOV-C-1</td></tr>
-          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Article</td><td style="padding:8px;border-bottom:1px solid #eee;">Thé & Infusions</td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Article</td><td style="padding:8px;border-bottom:1px solid #eee;">Thé &amp; Infusions</td></tr>
           <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Quantité</td><td style="padding:8px;border-bottom:1px solid #eee;">2</td></tr>
           <tr><td style="padding:8px;font-weight:bold;">Montant</td><td style="padding:8px;">24.5€</td></tr>
         </table>
@@ -186,11 +186,11 @@ exports[`gabarits d'emails (snapshots) > commande confirmée (livraison) 1`] = `
       <div style="font-family:Georgia,serif;max-width:600px;margin:auto;color:#1a1a1a;">
         <h1 style="font-size:28px;color:#e3cb6b;margin-bottom:8px;">l'Anøv</h1>
         <h2 style="font-size:20px;font-weight:normal;">Votre commande est confirmée</h2>
-        <p>Bonjour Jean <Dupont>,</p>
+        <p>Bonjour Jean &lt;Dupont&gt;,</p>
         <p>Nous avons bien enregistré votre commande :</p>
         <table style="border-collapse:collapse;width:100%;margin:16px 0;">
           <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Référence</td><td style="padding:8px;border-bottom:1px solid #eee;">ANOV-C-1</td></tr>
-          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Article</td><td style="padding:8px;border-bottom:1px solid #eee;">Thé & Infusions</td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Article</td><td style="padding:8px;border-bottom:1px solid #eee;">Thé &amp; Infusions</td></tr>
           <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Quantité</td><td style="padding:8px;border-bottom:1px solid #eee;">2</td></tr>
           <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Montant</td><td style="padding:8px;border-bottom:1px solid #eee;">24.5€</td></tr>
           <tr><td style="padding:8px;font-weight:bold;">Méthode</td><td style="padding:8px;">Livraison à domicile</td></tr>
@@ -216,11 +216,11 @@ exports[`gabarits d'emails (snapshots) > commande confirmée (retrait) 1`] = `
       <div style="font-family:Georgia,serif;max-width:600px;margin:auto;color:#1a1a1a;">
         <h1 style="font-size:28px;color:#e3cb6b;margin-bottom:8px;">l'Anøv</h1>
         <h2 style="font-size:20px;font-weight:normal;">Votre commande est confirmée</h2>
-        <p>Bonjour Jean <Dupont>,</p>
+        <p>Bonjour Jean &lt;Dupont&gt;,</p>
         <p>Nous avons bien enregistré votre commande :</p>
         <table style="border-collapse:collapse;width:100%;margin:16px 0;">
           <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Référence</td><td style="padding:8px;border-bottom:1px solid #eee;">ANOV-C-1</td></tr>
-          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Article</td><td style="padding:8px;border-bottom:1px solid #eee;">Thé & Infusions</td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Article</td><td style="padding:8px;border-bottom:1px solid #eee;">Thé &amp; Infusions</td></tr>
           <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Quantité</td><td style="padding:8px;border-bottom:1px solid #eee;">2</td></tr>
           <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Montant</td><td style="padding:8px;border-bottom:1px solid #eee;">24.5€</td></tr>
           <tr><td style="padding:8px;font-weight:bold;">Méthode</td><td style="padding:8px;">À retirer au restaurant</td></tr>
@@ -246,11 +246,11 @@ exports[`gabarits d'emails (snapshots) > commande prête (livraison) 1`] = `
       <div style="font-family:Georgia,serif;max-width:600px;margin:auto;color:#1a1a1a;">
         <h1 style="font-size:28px;color:#e3cb6b;margin-bottom:8px;">l'Anøv</h1>
         <h2 style="font-size:20px;font-weight:normal;">Votre commande est envoyée</h2>
-        <p>Bonjour Jean <Dupont>,</p>
+        <p>Bonjour Jean &lt;Dupont&gt;,</p>
         <p>Votre commande a été envoyée et est en cours de livraison.</p>
         <table style="border-collapse:collapse;width:100%;margin:16px 0;">
           <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Référence</td><td style="padding:8px;border-bottom:1px solid #eee;">ANOV-C-1</td></tr>
-          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Article</td><td style="padding:8px;border-bottom:1px solid #eee;">Thé & Infusions</td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Article</td><td style="padding:8px;border-bottom:1px solid #eee;">Thé &amp; Infusions</td></tr>
           <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Quantité</td><td style="padding:8px;border-bottom:1px solid #eee;">2</td></tr>
           <tr><td style="padding:8px;font-weight:bold;">Montant</td><td style="padding:8px;">24.5€</td></tr>
         </table>
@@ -277,11 +277,11 @@ exports[`gabarits d'emails (snapshots) > commande prête (retrait) 1`] = `
       <div style="font-family:Georgia,serif;max-width:600px;margin:auto;color:#1a1a1a;">
         <h1 style="font-size:28px;color:#e3cb6b;margin-bottom:8px;">l'Anøv</h1>
         <h2 style="font-size:20px;font-weight:normal;">Votre commande est prête</h2>
-        <p>Bonjour Jean <Dupont>,</p>
+        <p>Bonjour Jean &lt;Dupont&gt;,</p>
         <p>Votre commande est prête à être retirée au restaurant.</p>
         <table style="border-collapse:collapse;width:100%;margin:16px 0;">
           <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Référence</td><td style="padding:8px;border-bottom:1px solid #eee;">ANOV-C-1</td></tr>
-          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Article</td><td style="padding:8px;border-bottom:1px solid #eee;">Thé & Infusions</td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Article</td><td style="padding:8px;border-bottom:1px solid #eee;">Thé &amp; Infusions</td></tr>
           <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Quantité</td><td style="padding:8px;border-bottom:1px solid #eee;">2</td></tr>
           <tr><td style="padding:8px;font-weight:bold;">Montant</td><td style="padding:8px;">24.5€</td></tr>
         </table>
@@ -310,7 +310,7 @@ exports[`gabarits d'emails (snapshots) > confirmation 1`] = `
       <div style="font-family:Georgia,serif;max-width:600px;margin:auto;color:#1a1a1a;">
         <h1 style="font-size:28px;color:#e3cb6b;margin-bottom:8px;">l'Anøv</h1>
         <h2 style="font-size:20px;font-weight:normal;">Votre réservation est confirmée</h2>
-        <p>Bonjour Jean <Dupont>,</p>
+        <p>Bonjour Jean &lt;Dupont&gt;,</p>
         <p>Nous avons bien enregistré votre réservation :</p>
         <table style="border-collapse:collapse;width:100%;margin:16px 0;">
           <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Date</td><td style="padding:8px;border-bottom:1px solid #eee;">mardi 3 novembre</td></tr>
@@ -337,7 +337,7 @@ exports[`gabarits d'emails (snapshots) > contact (confirmation) 1`] = `
       <div style="font-family:Georgia,serif;max-width:600px;margin:auto;color:#1a1a1a;">
         <h1 style="font-size:28px;color:#e3cb6b;margin-bottom:8px;">l'Anøv</h1>
         <h2 style="font-size:20px;font-weight:normal;">Nous avons bien reçu votre message</h2>
-        <p>Bonjour Jean <Dupont>,</p>
+        <p>Bonjour Jean &lt;Dupont&gt;,</p>
         <p>Merci de nous avoir contactés. Nous avons bien reçu votre message et nous vous répondrons dans les plus brefs délais.</p>
         <p>À très bientôt !</p>
         <hr style="border:none;border-top:1px solid #eee;margin:24px 0;"/>
@@ -358,13 +358,13 @@ exports[`gabarits d'emails (snapshots) > contact (notification) 1`] = `
         <h1 style="font-size:28px;color:#e3cb6b;margin-bottom:8px;">l'Anøv</h1>
         <h2 style="font-size:20px;font-weight:normal;">Nouveau message de contact</h2>
         <table style="border-collapse:collapse;width:100%;margin:16px 0;">
-          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Nom</td><td style="padding:8px;border-bottom:1px solid #eee;">Jean <b>Dupont</b></td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Nom</td><td style="padding:8px;border-bottom:1px solid #eee;">Jean &lt;b&gt;Dupont&lt;/b&gt;</td></tr>
           <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Email</td><td style="padding:8px;border-bottom:1px solid #eee;">jean@example.com</td></tr>
-          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Sujet</td><td style="padding:8px;border-bottom:1px solid #eee;">Question & réponse</td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Sujet</td><td style="padding:8px;border-bottom:1px solid #eee;">Question &amp; réponse</td></tr>
         </table>
         <div style="padding:16px;background:#f5f5f5;border-left:4px solid #e3cb6b;margin:16px 0;">
           <p style="margin:0;white-space:pre-wrap;">Bonjour
-Ligne 2 <script></p>
+Ligne 2 &lt;script&gt;</p>
         </div>
         <hr style="border:none;border-top:1px solid #eee;margin:24px 0;"/>
         <p style="color:#888;font-size:13px;">Pour répondre, utilisez l'adresse : jean@example.com</p>
@@ -494,7 +494,7 @@ exports[`gabarits d'emails (snapshots) > reminder 1`] = `
       <div style="font-family:Georgia,serif;max-width:600px;margin:auto;color:#1a1a1a;">
         <h1 style="font-size:28px;color:#e3cb6b;margin-bottom:8px;">l'Anøv</h1>
         <h2 style="font-size:20px;font-weight:normal;">Rappel de votre réservation</h2>
-        <p>Bonjour Jean <Dupont>,</p>
+        <p>Bonjour Jean &lt;Dupont&gt;,</p>
         <p>Nous vous rappelons votre prochaine réservation :</p>
         <table style="border-collapse:collapse;width:100%;margin:16px 0;">
           <tr><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold;">Date</td><td style="padding:8px;border-bottom:1px solid #eee;">mardi 3 novembre</td></tr>

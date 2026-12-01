@@ -16,17 +16,17 @@ export default defineConfig({
   projects: [
     {
       name: "chromium",
-      testIgnore: /visual\.spec\.ts/,
+      testIgnore: /visual(-admin)?\.spec\.ts/,
       use: { ...devices["Desktop Chrome"] },
     },
     {
       name: "visual-desktop",
-      testMatch: /visual\.spec\.ts/,
+      testMatch: /visual(-admin)?\.spec\.ts/,
       use: { ...devices["Desktop Chrome"] },
     },
     {
       name: "visual-mobile",
-      testMatch: /visual\.spec\.ts/,
+      testMatch: /visual(-admin)?\.spec\.ts/,
       use: { ...devices["Pixel 5"] },
     },
   ],

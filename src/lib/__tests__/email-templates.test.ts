@@ -52,6 +52,15 @@ describe("gabarits d'emails (snapshots)", () => {
         guests: 4,
         icsDate: "2030-11-03",
       }),
+    "confirmation avec lien d'annulation": (e) =>
+      e.sendConfirmationEmail({
+        ...base,
+        date: "mardi 3 novembre",
+        time: "19:30",
+        guests: 4,
+        cancelUrl: "https://site.test/reservation/cancel?token=abc&x=1",
+        icsDate: "2030-11-03",
+      }),
     reminder: (e) =>
       e.sendReminderEmail({
         ...base,

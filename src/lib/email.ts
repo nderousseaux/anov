@@ -149,12 +149,20 @@ const RESTAURANT_PHONE = (
 const FROM = process.env.SMTP_FROM || "l'Anøv <noreply@anov.fr>";
 const CONTACT_EMAIL = process.env.CONTACT_EMAIL || "contact@anovrestaurant.fr";
 
+// Lien d'annulation en ligne (omis quand aucune URL n'est fournie)
+function cancelLink(cancelUrl?: string): string {
+  return cancelUrl
+    ? `<p style="margin-top:16px;">Vous pouvez aussi <a href="${escapeHtml(cancelUrl)}" style="color:#e3cb6b;">annuler votre réservation en ligne</a>.</p>`
+    : "";
+}
+
 export async function sendConfirmationEmail({
   to,
   name,
   date,
   time,
   guests,
+  cancelUrl,
   icsDate,
   durationMinutes = 90,
 }: {
@@ -198,7 +206,7 @@ export async function sendConfirmationEmail({
         </table>
         <p style="margin-top:16px;">Besoin d&apos;annuler ?<br/>
           Appelez-nous au <a href="tel:${RESTAURANT_PHONE}" style="color:#e3cb6b;">${RESTAURANT_PHONE}</a>
-        </p>
+        </p>${cancelLink(cancelUrl)}
         <hr style="border:none;border-top:1px solid #eee;margin:24px 0;"/>
         <p style="color:#888;font-size:13px;">l'Anøv — · Besançon</p>
       </div>
@@ -219,6 +227,7 @@ export async function sendReminderEmail({
   date,
   time,
   guests,
+  cancelUrl,
   icsDate,
   durationMinutes = 90,
   daysBefore = 1,
@@ -272,7 +281,7 @@ export async function sendReminderEmail({
         <p style="margin-top:16px;">${messageIntro}.</p>
         <p style="margin-top:16px;">Besoin d&apos;annuler ou modifier ?<br/>
           Appelez-nous au <a href="tel:${RESTAURANT_PHONE}" style="color:#e3cb6b;">${RESTAURANT_PHONE}</a>
-        </p>
+        </p>${cancelLink(cancelUrl)}
         <hr style="border:none;border-top:1px solid #eee;margin:24px 0;"/>
         <p style="color:#888;font-size:13px;">l'Anøv — · Besançon</p>
       </div>

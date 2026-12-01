@@ -573,6 +573,7 @@ export default config({
         facebookUrl: fields.text({ label: "Facebook — URL" }),
         instagramUrl: fields.text({ label: "Instagram — URL" }),
         youtubeUrl: fields.text({ label: "YouTube — URL" }),
+        tiktokUrl: fields.text({ label: "TikTok — URL" }),
         reviews: fields.array(
           fields.object({
             name: fields.text({ label: "Plateforme" }),

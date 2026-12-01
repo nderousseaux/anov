@@ -68,7 +68,7 @@ export function Footer({
       icon: Instagram,
       url: (c.instagramUrl as string) ?? "#",
     },
-    { name: "TikTok", icon: TiktokIcon, url: (c.tiktokUrl as string) ?? "#" },
+    { name: "TikTok", icon: TiktokIcon, url: (c.tiktokUrl as string) || "#" },
   ];
 
   const reviewPlatforms = (c.reviews as Array<{
